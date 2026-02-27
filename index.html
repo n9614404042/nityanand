@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trader Life Blueprint v2 — Complete Master Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D4AF37; --gold-l:#F2D060; --gold-d:#8B6A00;
+  --bg:#080810; --bg2:#0D0D18; --bg3:#111120;
+  --card:#141422; --card2:#191928;
+  --txt:#EDE8D8; --txt2:#9A8E6E; --txt3:#6A5E44;
+  --red:#E84040; --red-d:rgba(232,64,64,0.12);
+  --green:#38C96A; --green-d:rgba(56,201,106,0.1);
+  --blue:#4A9EE8; --blue-d:rgba(74,158,232,0.1);
+  --purple:#A855F7; --purple-d:rgba(168,85,247,0.1);
+  --orange:#F97316; --orange-d:rgba(249,115,22,0.1);
+  --cyan:#06B6D4;
+  --b:rgba(212,175,55,0.15);
+  --b2:rgba(212,175,55,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--txt);font-family:'Tiro Devanagari Hindi',serif;line-height:1.9;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:3px}
+
+/* ── TYPOGRAPHY ── */
+.mono{font-family:'JetBrains Mono',monospace}
+.display{font-family:'Baloo 2',sans-serif}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(8,8,16,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--b);padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.1rem;color:var(--gold);letter-spacing:1px}
+.nav-pills{display:flex;gap:4px;flex-wrap:wrap}
+.nav-pill{background:none;border:1px solid transparent;color:var(--txt2);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;padding:5px 12px;border-radius:20px;cursor:pointer;transition:all .25s;text-decoration:none}
+.nav-pill:hover,.nav-pill.active{background:rgba(212,175,55,0.12);border-color:var(--b);color:var(--gold)}
+.ham{display:none;background:none;border:none;color:var(--gold);font-size:22px;cursor:pointer}
+.mob-nav{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(8,8,16,.98);border-bottom:1px solid var(--b);padding:16px 20px;z-index:998;flex-wrap:wrap;gap:8px}
+.mob-nav.open{display:flex}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 35%,rgba(212,175,55,.07) 0,transparent 70%),radial-gradient(ellipse 40% 35% at 15% 75%,rgba(232,64,64,.06) 0,transparent 60%),radial-gradient(ellipse 40% 35% at 85% 75%,rgba(56,201,106,.05) 0,transparent 60%);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.025) 1px,transparent 1px);background-size:50px 50px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.08);border:1px solid var(--b);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 18px;border-radius:20px;letter-spacing:2px;margin-bottom:28px;animation:fdown 1s ease both}
+.hero h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(2rem,7vw,5rem);color:var(--gold);text-shadow:0 0 80px rgba(212,175,55,.35);line-height:1.15;margin-bottom:18px;animation:fdown 1.2s ease both}
+.hero h1 em{color:var(--red);font-style:normal}
+.hero-sub{font-size:clamp(.95rem,2vw,1.2rem);color:var(--txt2);max-width:700px;margin-bottom:36px;animation:fdown 1.4s ease both}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fup 1.6s ease both}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#080810;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;padding:14px 32px;border-radius:4px;text-decoration:none;letter-spacing:1px;border:none;cursor:pointer;box-shadow:0 4px 30px rgba(212,175,55,.3);transition:all .3s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(212,175,55,.5)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--b);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:13px;padding:14px 28px;border-radius:4px;text-decoration:none;cursor:pointer;transition:all .3s}
+.btn-ghost:hover{background:rgba(212,175,55,.08)}
+.hero-stats{display:flex;gap:40px;margin-top:60px;animation:fup 1.8s ease both;flex-wrap:wrap;justify-content:center}
+.hstat{text-align:center}
+.hstat-n{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:600;color:var(--gold)}
+.hstat-l{font-size:.75rem;color:var(--txt2);letter-spacing:1px;margin-top:2px}
+
+/* ── SECTION WRAPPER ── */
+.sec{padding:80px 24px;max-width:1140px;margin:0 auto}
+.sec-alt{background:var(--bg2);border-top:1px solid var(--b);border-bottom:1px solid var(--b);padding:80px 0}
+.sec-alt .sec{padding-top:0;padding-bottom:0}
+.stag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block}
+.stitle{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(1.4rem,3.5vw,2.3rem);color:var(--gold);margin-bottom:14px;line-height:1.25}
+.sdesc{color:var(--txt2);font-size:.95rem;max-width:760px;margin-bottom:48px}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+
+/* ══════════════════════════════
+   TRADING TYPE MASTER PLAN TABS
+═══════════════════════════════ */
+.type-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.type-tab{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;padding:9px 20px;border-radius:4px;border:1px solid var(--b);background:none;color:var(--txt2);cursor:pointer;transition:all .25s;text-transform:uppercase}
+.type-tab.act{color:#080810;border-color:transparent}
+.type-tab[data-t="intraday"].act{background:var(--red)}
+.type-tab[data-t="fno"].act{background:var(--purple)}
+.type-tab[data-t="swing"].act{background:var(--blue)}
+.type-tab[data-t="delivery"].act{background:var(--green)}
+.type-tab[data-t="compare"].act{background:var(--gold)}
+
+.type-panel{display:none}
+.type-panel.act{display:block}
+
+/* ── MASTER PLAN LAYOUT ── */
+.mp-hero{border-radius:10px;padding:36px;margin-bottom:32px;position:relative;overflow:hidden}
+.mp-hero::before{content:'';position:absolute;inset:0;opacity:.06}
+.mp-intraday{background:linear-gradient(135deg,rgba(232,64,64,.12),rgba(232,64,64,.04));border:1px solid rgba(232,64,64,.25)}
+.mp-fno{background:linear-gradient(135deg,rgba(168,85,247,.12),rgba(168,85,247,.04));border:1px solid rgba(168,85,247,.25)}
+.mp-swing{background:linear-gradient(135deg,rgba(74,158,232,.12),rgba(74,158,232,.04));border:1px solid rgba(74,158,232,.25)}
+.mp-delivery{background:linear-gradient(135deg,rgba(56,201,106,.12),rgba(56,201,106,.04));border:1px solid rgba(56,201,106,.25)}
+
+.mp-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:24px}
+.mp-icon{font-size:2.8rem;flex-shrink:0}
+.mp-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.8rem}
+.mp-tagline{font-size:.9rem;color:var(--txt2);margin-top:4px}
+.mp-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 10px;border-radius:3px;letter-spacing:.5px}
+.b-red{background:var(--red-d);color:var(--red);border:1px solid rgba(232,64,64,.25)}
+.b-green{background:var(--green-d);color:var(--green);border:1px solid rgba(56,201,106,.25)}
+.b-blue{background:var(--blue-d);color:var(--blue);border:1px solid rgba(74,158,232,.25)}
+.b-purple{background:var(--purple-d);color:var(--purple);border:1px solid rgba(168,85,247,.25)}
+.b-gold{background:var(--b2);color:var(--gold);border:1px solid var(--b)}
+.b-orange{background:var(--orange-d);color:var(--orange);border:1px solid rgba(249,115,22,.25)}
+
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px;margin-bottom:24px}
+.mp-card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:24px}
+.mp-card-title{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.mp-card p,.mp-card li{font-size:.875rem;color:var(--txt2);line-height:1.9}
+.mp-card ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.mp-card ul li::before{content:'▸ ';color:var(--gold)}
+.mp-card ul li strong{color:var(--txt)}
+
+/* Specialized cards */
+.timeline-step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(212,175,55,.07)}
+.timeline-step:last-child{border-bottom:none}
+.tnum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;flex-shrink:0;margin-top:2px}
+.tcontent{}
+.t-title{font-weight:600;font-size:.9rem;color:var(--txt)}
+.t-desc{font-size:.8rem;color:var(--txt2)}
+
+.challenge-item{padding:12px 14px;background:rgba(232,64,64,.06);border-left:3px solid var(--red);border-radius:0 6px 6px 0;margin-bottom:10px}
+.challenge-item:last-child{margin-bottom:0}
+.ch-title{font-weight:600;font-size:.875rem;color:var(--red);margin-bottom:4px}
+.ch-sol{font-size:.8rem;color:var(--txt2)}
+.ch-sol span{color:var(--green);font-weight:600}
+
+.rule-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(212,175,55,.06)}
+.rule-item:last-child{border-bottom:none}
+.rule-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);min-width:28px;margin-top:2px}
+.rule-text{font-size:.875rem;color:var(--txt2)}
+.rule-text strong{color:var(--txt)}
+
+/* Setup cards */
+.setup-card{background:var(--card2);border:1px solid var(--b);border-radius:8px;padding:20px;margin-bottom:14px}
+.setup-card:last-child{margin-bottom:0}
+.setup-name{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.setup-field{}
+.setup-label{font-size:10px;color:var(--txt3);font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-bottom:2px}
+.setup-val{font-size:.85rem;color:var(--txt)}
+
+/* Meter / indicator */
+.meter-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.meter-label{font-size:.8rem;color:var(--txt2);min-width:110px}
+.meter-bar{flex:1;height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.meter-fill{height:100%;border-radius:3px;transition:width .8s ease}
+.meter-val{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);min-width:32px;text-align:right}
+
+/* Info box */
+.info-box{padding:18px 20px;border-radius:8px;margin-bottom:16px}
+.info-gold{background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.2);border-left:4px solid var(--gold)}
+.info-red{background:rgba(232,64,64,.07);border:1px solid rgba(232,64,64,.2);border-left:4px solid var(--red)}
+.info-green{background:rgba(56,201,106,.07);border:1px solid rgba(56,201,106,.2);border-left:4px solid var(--green)}
+.info-blue{background:rgba(74,158,232,.07);border:1px solid rgba(74,158,232,.2);border-left:4px solid var(--blue)}
+.info-purple{background:rgba(168,85,247,.07);border:1px solid rgba(168,85,247,.2);border-left:4px solid var(--purple)}
+.info-box p{font-size:.875rem;color:var(--txt2)}
+.info-box strong{color:var(--txt)}
+.info-ttl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
+
+/* ── COMPARE TABLE ── */
+.cmp-wrap{overflow-x:auto}
+.cmp-table{width:100%;border-collapse:collapse;min-width:700px}
+.cmp-table th{padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-align:left;border-bottom:2px solid var(--b)}
+.cmp-table th:first-child{color:var(--txt2)}
+.cmp-table th:nth-child(2){color:var(--red)}
+.cmp-table th:nth-child(3){color:var(--purple)}
+.cmp-table th:nth-child(4){color:var(--blue)}
+.cmp-table th:nth-child(5){color:var(--green)}
+.cmp-table td{padding:12px 18px;font-size:.85rem;border-bottom:1px solid rgba(212,175,55,.06);color:var(--txt2)}
+.cmp-table td:first-child{color:var(--txt);font-weight:600;font-size:.8rem;font-family:'JetBrains Mono',monospace}
+.cmp-table tr:hover td{background:rgba(212,175,55,.03)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dt-red{background:var(--red)}.dt-green{background:var(--green)}.dt-gold{background:var(--gold)}.dt-grey{background:#555}
+
+/* ── WHICH ONE FOR YOU ── */
+.selector-wrap{max-width:760px;margin:0 auto}
+.sel-q{font-size:1rem;color:var(--txt);margin-bottom:16px;font-family:'Baloo 2',sans-serif;font-weight:600}
+.sel-options{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.sel-opt{padding:12px 18px;background:var(--card);border:1px solid var(--b);border-radius:6px;cursor:pointer;font-size:.875rem;color:var(--txt2);transition:all .2s}
+.sel-opt:hover{border-color:var(--gold);color:var(--txt)}
+.sel-opt.picked{border-color:var(--gold);background:rgba(212,175,55,.1);color:var(--gold)}
+.sel-result{display:none;padding:28px;border-radius:8px;background:var(--card);border:1px solid var(--b);text-align:center;margin-top:8px}
+.sel-result.show{display:block}
+.sel-res-icon{font-size:3rem;margin-bottom:12px}
+.sel-res-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.4rem;color:var(--gold);margin-bottom:8px}
+.sel-res-why{font-size:.9rem;color:var(--txt2);max-width:560px;margin:0 auto 16px}
+.sel-res-warn{font-size:.8rem;color:var(--red)}
+.sel-btn{padding:12px 30px;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#080810;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;border:none;border-radius:4px;cursor:pointer;letter-spacing:1px;margin-top:16px;transition:all .3s}
+.sel-btn:hover{opacity:.9}
+
+/* ── REALITY DATA ── */
+.rdata-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:40px}
+.rdata-card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:24px;text-align:center;transition:transform .3s;border-top:3px solid}
+.rdata-card:hover{transform:translateY(-3px)}
+.rdata-num{font-family:'JetBrains Mono',monospace;font-size:2.4rem;font-weight:600;margin-bottom:6px}
+.rdata-label{font-size:.8rem;color:var(--txt2)}
+.rt-r{border-color:var(--red)}.rt-r .rdata-num{color:var(--red)}
+.rt-g{border-color:var(--green)}.rt-g .rdata-num{color:var(--green)}
+.rt-gold{border-color:var(--gold)}.rt-gold .rdata-num{color:var(--gold)}
+.rt-b{border-color:var(--blue)}.rt-b .rdata-num{color:var(--blue)}
+.rt-p{border-color:var(--purple)}.rt-p .rdata-num{color:var(--purple)}
+
+/* ── SEBI TABLE ── */
+.sebi-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--b);margin-bottom:28px}
+.sebi-table th{background:rgba(212,175,55,.08);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;padding:14px 18px;text-align:left}
+.sebi-table td{padding:12px 18px;border-top:1px solid rgba(212,175,55,.07);font-size:.85rem;color:var(--txt2)}
+.sebi-table tr:hover td{background:rgba(212,175,55,.03)}
+
+/* ── MISTAKES ── */
+.mis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.mis-card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:26px;transition:all .3s;cursor:pointer}
+.mis-card:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 8px 30px rgba(232,64,64,.12)}
+.mis-ico{font-size:2rem;margin-bottom:12px}
+.mis-title{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.05rem;color:var(--red);margin-bottom:14px}
+.mis-row{margin-bottom:10px}
+.mis-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.mis-row p{font-size:.83rem;color:var(--txt2)}
+.mis-sol{margin-top:14px;padding:12px;background:rgba(56,201,106,.07);border-left:3px solid var(--green);border-radius:0 4px 4px 0;font-size:.83rem;color:var(--green)}
+
+/* ── DALDAL ── */
+.daldal-container{max-width:580px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.dal-step{width:100%;background:var(--card);border:1px solid var(--b);border-radius:8px;padding:18px 22px;transition:border-color .3s}
+.dal-step:hover{border-color:var(--red)}
+.dal-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.dal-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;flex-shrink:0}
+.dal-name{font-weight:600;font-size:.95rem}
+.dal-desc{font-size:.83rem;color:var(--txt2)}
+.dal-arr{color:var(--red);font-size:20px;opacity:.6;margin:6px 0}
+.d1 .dal-num{background:rgba(56,201,106,.2);color:var(--green)}
+.d2 .dal-num{background:rgba(212,175,55,.2);color:var(--gold)}
+.d3 .dal-num{background:rgba(232,64,64,.2);color:var(--red)}
+.d4 .dal-num{background:rgba(232,64,64,.3);color:var(--red)}
+.d5 .dal-num{background:rgba(168,85,247,.3);color:var(--purple)}
+.d6 .dal-num{background:rgba(139,0,0,.5);color:#FF6666}
+.d1{border-left:3px solid var(--green)}.d2{border-left:3px solid var(--gold)}.d3{border-left:3px solid var(--red)}.d4{border-left:3px solid #c0392b}.d5{border-left:3px solid var(--purple)}.d6{border-left:3px solid #8b0000}
+
+/* ── STAGES ── */
+.stages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.stage-card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:26px 20px;text-align:center;transition:all .3s}
+.stage-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(212,175,55,.1)}
+.stg-num{font-family:'JetBrains Mono',monospace;font-size:2.5rem;font-weight:600;color:var(--gold);opacity:.25;margin-bottom:6px}
+.stg-name{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:.95rem;color:var(--gold);margin-bottom:10px}
+.stg-mind{font-size:.8rem;color:var(--txt2);margin-bottom:10px}
+.stg-habit{font-size:.75rem;background:rgba(212,175,55,.07);border:1px solid var(--b);padding:5px 10px;border-radius:4px;color:var(--gold);font-family:'JetBrains Mono',monospace}
+
+/* ── DISCIPLINE ── */
+.disc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.disc-card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:22px}
+.disc-ctitle{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.chk-item{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid rgba(212,175,55,.06);cursor:pointer;transition:all .2s}
+.chk-item:last-child{border-bottom:none}
+.chk-box{width:19px;height:19px;min-width:19px;border:2px solid var(--gold-d);border-radius:3px;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:2px}
+.chk-item.ckd .chk-box{background:var(--gold);border-color:var(--gold)}
+.chk-item.ckd .chk-box::after{content:'✓';font-size:11px;color:#080810;font-weight:700}
+.chk-item.ckd .chk-text{color:var(--txt2);text-decoration:line-through}
+.chk-text{font-size:.875rem}
+
+/* ── RISK CALC ── */
+.calc-wrap{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--b);border-radius:10px;padding:36px}
+.calc-title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.3rem;color:var(--gold);margin-bottom:6px}
+.calc-sub{font-size:.85rem;color:var(--txt2);margin-bottom:26px}
+.calc-row{display:flex;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.calc-g{flex:1;min-width:170px}
+.calc-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt2);letter-spacing:1px;margin-bottom:7px}
+.calc-inp{width:100%;background:rgba(212,175,55,.05);border:1px solid var(--b);border-radius:4px;padding:11px 15px;color:var(--txt);font-family:'JetBrains Mono',monospace;font-size:14px;outline:none;transition:border .3s}
+.calc-inp:focus{border-color:var(--gold)}
+.calc-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#080810;border:none;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all .3s;margin-top:4px}
+.calc-btn:hover{opacity:.9}
+.calc-res{display:none;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:24px}
+.res-item{background:rgba(212,175,55,.07);border:1px solid var(--b);border-radius:6px;padding:15px;text-align:center}
+.res-v{font-family:'JetBrains Mono',monospace;font-size:1.25rem;color:var(--gold);font-weight:600}
+.res-l{font-size:.72rem;color:var(--txt2);margin-top:4px}
+
+/* ── TRADERS ── */
+.traders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:24px}
+.trader-card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:28px;transition:all .3s}
+.trader-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.trader-head{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.trader-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.trader-name{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.1rem;color:var(--gold)}
+.trader-ttl{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--txt2)}
+.trader-rlbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.trader-rval{font-size:.83rem;color:var(--txt2);margin-bottom:12px}
+.trader-rule{margin-top:16px;padding:14px;background:rgba(212,175,55,.07);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;font-size:.875rem;font-style:italic;color:var(--txt)}
+
+/* ── INSTITUTION ── */
+.inst-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.inst-card{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:26px;border-top:3px solid var(--blue)}
+.inst-name{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1rem;color:var(--blue);margin-bottom:16px}
+.inst-ph-title{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.inst-ph{margin-bottom:14px}
+.inst-ph p{font-size:.83rem;color:var(--txt2)}
+.inst-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.iv-col{padding:12px;border-radius:6px}
+.iv-retail{background:var(--red-d);border:1px solid rgba(232,64,64,.2)}
+.iv-inst{background:var(--green-d);border:1px solid rgba(56,201,106,.2)}
+.iv-title{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;margin-bottom:7px}
+.iv-retail .iv-title{color:var(--red)}.iv-inst .iv-title{color:var(--green)}
+.iv-col ul{list-style:none}
+.iv-col ul li{font-size:.78rem;color:var(--txt2);padding:2px 0}
+.iv-col ul li::before{content:'▸ '}
+
+/* ── ROADMAP ── */
+.roadmap{display:flex;align-items:center;overflow-x:auto;padding-bottom:14px;gap:0;flex-wrap:nowrap;justify-content:center}
+.rd-step{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.rd-box{background:var(--card);border:1px solid var(--b);border-radius:6px;padding:16px 18px;text-align:center;min-width:105px;transition:all .3s}
+.rd-box:hover{border-color:var(--gold);transform:translateY(-4px)}
+.rd-ico{font-size:1.4rem;margin-bottom:5px}
+.rd-name{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:1px}
+.rd-dur{font-size:.72rem;color:var(--txt2);margin-top:3px}
+.rd-arr{color:var(--gold);font-size:1.1rem;padding:0 4px;opacity:.4}
+
+/* ── QUIZ ── */
+.quiz-wrap{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--b);border-radius:10px;padding:34px}
+.quiz-q{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(212,175,55,.08)}
+.quiz-q:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.qtext{font-size:.95rem;margin-bottom:12px;color:var(--txt)}
+.qopts{display:flex;flex-direction:column;gap:7px}
+.qopt{padding:10px 15px;background:rgba(212,175,55,.03);border:1px solid var(--b);border-radius:4px;cursor:pointer;font-size:.83rem;color:var(--txt2);transition:all .2s}
+.qopt:hover{border-color:var(--gold);color:var(--txt)}
+.qopt.sel{border-color:var(--gold);background:rgba(212,175,55,.1);color:var(--gold)}
+.quiz-sub{width:100%;margin-top:24px;padding:13px;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#080810;border:none;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all .3s}
+.quiz-sub:hover{opacity:.9}
+.quiz-res{display:none;margin-top:22px;padding:24px;background:rgba(212,175,55,.07);border-radius:8px;text-align:center}
+.qr-score{font-family:'JetBrains Mono',monospace;font-size:2.8rem;font-weight:600;color:var(--gold)}
+.qr-verdict{font-size:1.05rem;margin-top:8px;color:var(--txt)}
+.qr-detail{font-size:.83rem;color:var(--txt2);margin-top:8px}
+
+/* ── FINAL ── */
+.final-sec{text-align:center;padding:100px 24px;background:linear-gradient(180deg,var(--bg) 0,rgba(212,175,55,.04) 50%,var(--bg) 100%);border-top:1px solid var(--b)}
+.final-quote{max-width:640px;margin:0 auto;padding:28px 34px;background:var(--card);border:1px solid var(--b);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-size:1.05rem;font-style:italic;color:var(--txt);line-height:2.1}
+.final-quote cite{display:block;font-size:.8rem;color:var(--gold);font-style:normal;margin-top:14px;font-family:'JetBrains Mono',monospace}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:28px 24px;border-top:1px solid var(--b);font-size:.78rem;color:var(--txt2);font-family:'JetBrains Mono',monospace}
+
+/* ── PROGRESS BAR TOP ── */
+#topbar{position:fixed;top:56px;left:0;height:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold));z-index:998;transition:width .1s}
+
+/* ── ANIMATIONS ── */
+@keyframes fdown{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+@keyframes fup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite;margin-right:6px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:800px){
+  .nav-pills{display:none}.ham{display:block}
+  .traders-grid{grid-template-columns:1fr}
+  .roadmap{justify-content:flex-start}
+  .rd-arr{display:none}
+  .mp-grid{grid-template-columns:1fr}
+  .inst-vs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="topbar"></div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">⚜ TLB</span>
+  <div class="nav-pills">
+    <a href="#masterplan" class="nav-pill" onclick="event.preventDefault();scrollToSection('#masterplan')">Master Plan</a>
+    <a href="#compare" class="nav-pill" onclick="event.preventDefault();scrollToSection('#compare')">Compare</a>
+    <a href="#chooseme" class="nav-pill" onclick="event.preventDefault();scrollToSection('#chooseme')">Which For Me?</a>
+    <a href="#reality" class="nav-pill" onclick="event.preventDefault();scrollToSection('#reality')">Reality</a>
+    <a href="#mistakes" class="nav-pill" onclick="event.preventDefault();scrollToSection('#mistakes')">Mistakes</a>
+    <a href="#daldal" class="nav-pill" onclick="event.preventDefault();scrollToSection('#daldal')">दलदल</a>
+    <a href="#discipline" class="nav-pill" onclick="event.preventDefault();scrollToSection('#discipline')">Discipline</a>
+    <a href="#institution" class="nav-pill" onclick="event.preventDefault();scrollToSection('#institution')">Institution</a>
+    <a href="#quiz" class="nav-pill" onclick="event.preventDefault();scrollToSection('#quiz')">Quiz</a>
+  </div>
+  <button class="ham" onclick="document.querySelector('.mob-nav').classList.toggle('open')">☰</button>
+</nav>
+<div class="mob-nav">
+  <a href="#masterplan" class="nav-pill" onclick="event.preventDefault();scrollToSection('#masterplan')">Master Plan</a>
+  <a href="#compare" class="nav-pill" onclick="event.preventDefault();scrollToSection('#compare')">Compare</a>
+  <a href="#chooseme" class="nav-pill" onclick="event.preventDefault();scrollToSection('#chooseme')">Which For Me?</a>
+  <a href="#reality" class="nav-pill" onclick="event.preventDefault();scrollToSection('#reality')">Reality</a>
+  <a href="#mistakes" class="nav-pill" onclick="event.preventDefault();scrollToSection('#mistakes')">Mistakes</a>
+  <a href="#discipline" class="nav-pill" onclick="event.preventDefault();scrollToSection('#discipline')">Discipline</a>
+  <a href="#institution" class="nav-pill" onclick="event.preventDefault();scrollToSection('#institution')">Institution</a>
+  <a href="#quiz" class="nav-pill" onclick="event.preventDefault();scrollToSection('#quiz')">Quiz</a>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="hero-tag"><span class="live-dot"></span> SEBI DATA + MENTOR REALITY — COMPLETE GUIDE</div>
+  <h1>Trader Life Blueprint<br><em>Mistakes</em> से Mastery तक</h1>
+  <p class="hero-sub">Intraday, F&O, Swing, Delivery — चारों का Complete Master Plan। कहाँ ज़्यादा possibility है, कौन सा तुम्हारे लिए सही है, और professional कैसे बनते हैं — सब कुछ यहाँ।</p>
+  <div class="hero-btns">
+    <a href="#masterplan" class="btn-gold" onclick="event.preventDefault();scrollToSection('#masterplan')">⚡ Master Plan देखो</a>
+    <a href="#chooseme" class="btn-ghost" onclick="event.preventDefault();scrollToSection('#chooseme')">🎯 मेरे लिए कौन सा?</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n" data-count="89">0</div><div class="hstat-l">F&O में loss %</div></div>
+    <div class="hstat"><div class="hstat-n" data-count="1" data-suffix="-3%">1-3%</div><div class="hstat-l">Profitable traders</div></div>
+    <div class="hstat"><div class="hstat-n" data-count="72" data-suffix="L+">0L+</div><div class="hstat-l">Active F&O traders</div></div>
+    <div class="hstat"><div class="hstat-n" data-count="5" data-suffix="yr">0yr</div><div class="hstat-l">Mastery timeline</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════ MASTER PLANS ═══════════════ -->
+<div class="sec-alt">
+<span id="masterplan" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+<div class="sec">
+  <span class="stag">📋 Complete Master Plan</span>
+  <h2 class="stitle rv">चारों Trading Types का A-to-Z Blueprint</h2>
+  <p class="sdesc rv">Intraday से Delivery तक — हर type की पूरी strategy, challenges, setups, rules। यह सिर्फ theory नहीं है — यह actual working framework है।</p>
+
+  <div class="type-tabs rv">
+    <button class="type-tab act" data-t="intraday" onclick="switchTab('intraday')">🔴 Intraday</button>
+    <button class="type-tab" data-t="fno" onclick="switchTab('fno')">🟣 F&O (Futures & Options)</button>
+    <button class="type-tab" data-t="swing" onclick="switchTab('swing')">🔵 Swing Trading</button>
+    <button class="type-tab" data-t="delivery" onclick="switchTab('delivery')">🟢 Delivery / Investing</button>
+  </div>
+
+  <!-- ═══ INTRADAY PANEL ═══ -->
+  <div class="type-panel act" id="panel-intraday">
+    <div class="mp-hero mp-intraday">
+      <div class="mp-header">
+        <div class="mp-icon">⚡</div>
+        <div>
+          <div class="mp-title" style="color:var(--red)">Intraday Trading</div>
+          <div class="mp-tagline">एक दिन में buy और sell — market बंद होने से पहले सब square off</div>
+          <div class="mp-badges">
+            <span class="badge b-red">HIGH RISK</span>
+            <span class="badge b-red">HARDEST TYPE</span>
+            <span class="badge b-gold">FULL TIME REQUIRED</span>
+            <span class="badge b-green">DAILY CASH FLOW POSSIBLE</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px">
+        <div class="res-item"><div class="res-v" style="color:var(--red)">9:15</div><div class="res-l">Market Open</div></div>
+        <div class="res-item"><div class="res-v" style="color:var(--red)">3:15</div><div class="res-l">Exit Deadline</div></div>
+        <div class="res-item"><div class="res-v">₹25k+</div><div class="res-l">Min Capital</div></div>
+        <div class="res-item"><div class="res-v">1-3</div><div class="res-l">Max Trades/Day</div></div>
+        <div class="res-item"><div class="res-v">1:2+</div><div class="res-l">Min Risk:Reward</div></div>
+        <div class="res-item"><div class="res-v">55%+</div><div class="res-l">Win Rate Needed</div></div>
+      </div>
+    </div>
+
+    <div class="mp-grid">
+      <!-- WHAT IS IT -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--red)">📖 Intraday क्या है?</div>
+        <p style="margin-bottom:14px">Market खुलने से बंद होने के बीच — एक ही दिन में trade complete करना। कोई overnight position नहीं। आज buy, आज sell।</p>
+        <div class="info-box info-red">
+          <div class="info-ttl" style="color:var(--red)">⚠ Reality</div>
+          <p><strong>90% intraday traders</strong> पहले 1 साल में capital खो देते हैं। यह सबसे competitive type है। Institutions और HFT algos हर second market में हैं।</p>
+        </div>
+        <p style="font-size:.83rem;color:var(--txt2)">Intraday suitable है: जिनके पास <strong style="color:var(--txt)">full time</strong> है, <strong style="color:var(--txt)">fast decision-making</strong> है, और <strong style="color:var(--txt)">emotions control</strong> हैं।</p>
+      </div>
+
+      <!-- BEST SETUPS -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--red)">🎯 Best Intraday Setups</div>
+        <div class="setup-card">
+          <div class="setup-name">Setup 1 — Opening Range Breakout (ORB)</div>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">TIME</div><div class="setup-val">9:15-9:30 range बनाओ</div></div>
+            <div class="setup-field"><div class="setup-label">ENTRY</div><div class="setup-val">Breakout + Volume confirmation</div></div>
+            <div class="setup-field"><div class="setup-label">SL</div><div class="setup-val">Range का opposite end</div></div>
+            <div class="setup-field"><div class="setup-label">TARGET</div><div class="setup-val">Range size × 2 (minimum)</div></div>
+          </div>
+        </div>
+        <div class="setup-card">
+          <div class="setup-name">Setup 2 — VWAP Retest</div>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">CONDITION</div><div class="setup-val">Price > VWAP, retest करे</div></div>
+            <div class="setup-field"><div class="setup-label">ENTRY</div><div class="setup-val">VWAP bounce + bullish candle</div></div>
+            <div class="setup-field"><div class="setup-label">SL</div><div class="setup-val">VWAP के नीचे close</div></div>
+            <div class="setup-field"><div class="setup-label">TARGET</div><div class="setup-val">Previous high / R1</div></div>
+          </div>
+        </div>
+        <div class="setup-card">
+          <div class="setup-name">Setup 3 — 9:15 Gap Fill</div>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">CONDITION</div><div class="setup-val">Gap up/down >0.5% on open</div></div>
+            <div class="setup-field"><div class="setup-label">ENTRY</div><div class="setup-val">Gap fill शुरू हो + volume</div></div>
+            <div class="setup-field"><div class="setup-label">SL</div><div class="setup-val">Day's high/low</div></div>
+            <div class="setup-field"><div class="setup-label">TARGET</div><div class="setup-val">Previous close</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAILY ROUTINE -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--red)">🕐 Intraday Daily Routine</div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(212,175,55,.15);color:var(--gold)">1</div>
+          <div class="tcontent"><div class="t-title">8:30 AM — Pre-Market Prep</div><div class="t-desc">Global markets (SGX Nifty, Dow Futures), FII/DII data, overnight news, key levels mark करो</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(212,175,55,.15);color:var(--gold)">2</div>
+          <div class="tcontent"><div class="t-title">9:00 AM — Watchlist Ready</div><div class="t-desc">Max 5 stocks। Volume scanners चला लो। पहले से potential setups identify। कोई impulse decision नहीं।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(212,175,55,.15);color:var(--gold)">3</div>
+          <div class="tcontent"><div class="t-title">9:15-9:30 — Observe Only</div><div class="t-desc">पहले 15 minute में <strong>TRADE मत लो</strong>। Market का mood देखो — trending है या choppy। यह सबसे important rule है।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(212,175,55,.15);color:var(--gold)">4</div>
+          <div class="tcontent"><div class="t-title">9:30 — 1:00 PM — Prime Time</div><div class="t-desc">यही best trades आते हैं। Maximum 3 trades। SL पहले, entry बाद।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(212,175,55,.15);color:var(--gold)">5</div>
+          <div class="tcontent"><div class="t-title">2:00 — 3:00 PM — Caution Zone</div><div class="t-desc">इस time volatility अचानक बढ़ती है। नई trades avoid करो। Existing positions manage करो।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(212,175,55,.15);color:var(--gold)">6</div>
+          <div class="tcontent"><div class="t-title">3:15 PM — Square Off Deadline</div><div class="t-desc">चाहे profit हो या loss — <strong>सब close करो</strong>। कोई overnight position नहीं।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(212,175,55,.15);color:var(--gold)">7</div>
+          <div class="tcontent"><div class="t-title">Evening — Journal</div><div class="t-desc">हर trade review करो। क्या follow किया, क्या नहीं। Emotion किस trade पर आया।</div></div>
+        </div>
+      </div>
+
+      <!-- CHALLENGES -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--red)">⚠ Real Challenges जो कोई नहीं बताता</div>
+        <div class="challenge-item">
+          <div class="ch-title">Challenge 1 — Brokerage Kill</div>
+          <div class="ch-sol">₹1L capital, रोज़ 10 trades → monthly brokerage+taxes ₹8,000-15,000। बिना एक trade जीते loss। <span>Fix: Flat fee broker use करो (Zerodha, Dhan)। Max 3 trades/day।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Challenge 2 — Slippage & Execution</div>
+          <div class="ch-sol">आपने SL ₹500 लगाया — actual fill ₹496 पर हुआ। Market orders में यह होता है। <span>Fix: Limit orders use करो। High liquidity stocks (Nifty 50) choose करो।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Challenge 3 — Algorithm Competition</div>
+          <div class="ch-sol">HFT algos milliseconds में react करते हैं। Retail को microsecond edge नहीं मिलती। <span>Fix: Breakout के बाद enter करो, anticipate नहीं। Retest strategy better है।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Challenge 4 — Choppy Market Days</div>
+          <div class="ch-sol">30-40% days sideways/choppy होते हैं जहाँ intraday strategies fail होती हैं। <span>Fix: No Trade Day declare करो। Force मत करो। Cash भी एक position है।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Challenge 5 — Overtrading Trap</div>
+          <div class="ch-sol">सुबह loss हुआ → afternoon में recover करने की कोशिश → और loss। <span>Fix: Daily max loss limit: 2% of capital। Hit होते ही computer बंद।</span></div>
+        </div>
+      </div>
+
+      <!-- KEY RULES -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--red)">📏 Intraday के 10 Iron Rules</div>
+        <div class="rule-item"><div class="rule-num">R01</div><div class="rule-text"><strong>पहले 15 minute watch, trade नहीं</strong> — market का character देखो</div></div>
+        <div class="rule-item"><div class="rule-num">R02</div><div class="rule-text"><strong>Max 3 trades per day</strong> — quality, quantity नहीं</div></div>
+        <div class="rule-item"><div class="rule-num">R03</div><div class="rule-text"><strong>SL बिना trade नहीं</strong> — entry से पहले exit plan ready</div></div>
+        <div class="rule-item"><div class="rule-num">R04</div><div class="rule-text"><strong>1% से ज़्यादा risk नहीं</strong> per trade on total capital</div></div>
+        <div class="rule-item"><div class="rule-num">R05</div><div class="rule-text"><strong>2% daily loss limit</strong> — hit होते ही screen off</div></div>
+        <div class="rule-item"><div class="rule-num">R06</div><div class="rule-text"><strong>Trend के साथ trade करो</strong> — counter-trend trades avoid</div></div>
+        <div class="rule-item"><div class="rule-num">R07</div><div class="rule-text"><strong>Volume confirmation mandatory</strong> — बिना volume breakout fake होता है</div></div>
+        <div class="rule-item"><div class="rule-num">R08</div><div class="rule-text"><strong>High liquidity stocks only</strong> — illiquid stocks में entry/exit costly</div></div>
+        <div class="rule-item"><div class="rule-num">R09</div><div class="rule-text"><strong>Result days avoid</strong> — earnings, budget, RBI policy dates पर intraday नहीं</div></div>
+        <div class="rule-item"><div class="rule-num">R10</div><div class="rule-text"><strong>Weekly review Sunday को</strong> — patterns find करो, improve करो</div></div>
+      </div>
+
+      <!-- INDICATORS -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--red)">📊 Intraday Toolkit</div>
+        <p style="font-size:.83rem;color:var(--txt2);margin-bottom:14px">इन tools का combination use करो — ज़्यादा indicators = ज़्यादा confusion। कम रखो।</p>
+        <div class="meter-row"><div class="meter-label">VWAP</div><div class="meter-bar"><div class="meter-fill" style="width:95%;background:var(--red)"></div></div><div class="meter-val">Must</div></div>
+        <div class="meter-row"><div class="meter-label">Volume</div><div class="meter-bar"><div class="meter-fill" style="width:90%;background:var(--red)"></div></div><div class="meter-val">Must</div></div>
+        <div class="meter-row"><div class="meter-label">EMA (9,20)</div><div class="meter-bar"><div class="meter-fill" style="width:80%;background:var(--orange)"></div></div><div class="meter-val">High</div></div>
+        <div class="meter-row"><div class="meter-label">Support/Resistance</div><div class="meter-bar"><div class="meter-fill" style="width:85%;background:var(--red)"></div></div><div class="meter-val">Must</div></div>
+        <div class="meter-row"><div class="meter-label">RSI (14)</div><div class="meter-bar"><div class="meter-fill" style="width:65%;background:var(--blue)"></div></div><div class="meter-val">Medium</div></div>
+        <div class="meter-row"><div class="meter-label">SGX Nifty</div><div class="meter-bar"><div class="meter-fill" style="width:75%;background:var(--orange)"></div></div><div class="meter-val">High</div></div>
+        <div class="info-box info-red" style="margin-top:14px">
+          <div class="info-ttl" style="color:var(--red)">❌ Avoid करो</div>
+          <p>MACD, Bollinger, Stochastic, Fibonacci — यह intraday में lag देते हैं। Simple रखो।</p>
+        </div>
+      </div>
+
+      <!-- CAPITAL PLAN -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--red)">💰 Intraday Capital Plan</div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(232,64,64,.15);color:var(--red)">1</div>
+          <div class="tcontent"><div class="t-title">Beginner — ₹25,000</div><div class="t-desc">1-2 shares trade करो। Objective: mistakes सीखो, capital खोना नहीं। 6 months paper trade first।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(232,64,64,.15);color:var(--red)">2</div>
+          <div class="tcontent"><div class="t-title">Developing — ₹1-3 Lakh</div><div class="t-desc">3 consecutive profitable months → capital बढ़ाओ। Position size: max 20-25% of capital per trade।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(232,64,64,.15);color:var(--red)">3</div>
+          <div class="tcontent"><div class="t-title">Established — ₹5-10 Lakh</div><div class="t-desc">Proven edge है, consistent। Income replace करने के लिए minimum ₹5L capital चाहिए (realistic returns के साथ)।</div></div>
+        </div>
+        <div class="info-box info-gold" style="margin-top:14px">
+          <div class="info-ttl" style="color:var(--gold)">💡 Reality Check</div>
+          <p>₹1L capital से ₹2,000-3,000/month realistic है (2-3% monthly)। ₹50,000/month के लिए minimum ₹15-20L capital चाहिए with consistent returns।</p>
+        </div>
+      </div>
+    </div>
+  </div><!-- /intraday panel -->
+
+  <!-- ═══ F&O PANEL ═══ -->
+  <div class="type-panel" id="panel-fno">
+    <div class="mp-hero mp-fno">
+      <div class="mp-header">
+        <div class="mp-icon">🎯</div>
+        <div>
+          <div class="mp-title" style="color:var(--purple)">F&O Trading — Futures & Options</div>
+          <div class="mp-tagline">Leverage + Derivatives — सबसे complex, सबसे rewarding, सबसे dangerous</div>
+          <div class="mp-badges">
+            <span class="badge b-red">EXTREME RISK</span>
+            <span class="badge b-purple">LEVERAGE AMPLIFIES</span>
+            <span class="badge b-gold">OPTIONS = UNLIMITED PROFIT POTENTIAL</span>
+            <span class="badge b-green">HEDGING POSSIBLE</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px">
+        <div class="res-item"><div class="res-v" style="color:var(--purple)">89.7%</div><div class="res-l">Traders lose (SEBI)</div></div>
+        <div class="res-item"><div class="res-v">₹1L+</div><div class="res-l">Min capital recommended</div></div>
+        <div class="res-item"><div class="res-v">2:1+</div><div class="res-l">Min Risk:Reward</div></div>
+        <div class="res-item"><div class="res-v">Weekly</div><div class="res-l">Expiry every Thu</div></div>
+        <div class="res-item"><div class="res-v">Theta</div><div class="res-l">Option buyer का enemy</div></div>
+        <div class="res-item"><div class="res-v">IV</div><div class="res-l">Options की जान</div></div>
+      </div>
+    </div>
+
+    <div class="mp-grid">
+      <!-- FUTURES vs OPTIONS -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--purple)">📚 Futures vs Options — Real Difference</div>
+        <div class="info-box info-purple">
+          <div class="info-ttl" style="color:var(--purple)">FUTURES क्या है?</div>
+          <p><strong>Agreement</strong> है एक fixed price पर future date में buy/sell करने का। Loss unlimited हो सकता है दोनों sides। Margin भरनी पड़ती है। Nifty 1 Lot = 50 units, लगभग ₹6-7L notional value।</p>
+        </div>
+        <div class="info-box info-purple">
+          <div class="info-ttl" style="color:var(--purple)">OPTIONS क्या है?</div>
+          <p><strong>Right, not obligation।</strong> Call Option = Buy करने का right। Put Option = Sell करने का right। Buyer का max loss = Premium paid। Seller का risk unlimited। Expiry पर value 0 हो जाती है अगर OTM।</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+          <div style="padding:12px;background:rgba(232,64,64,.08);border:1px solid rgba(232,64,64,.2);border-radius:6px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--red);margin-bottom:6px">BUYER (Debit)</div>
+            <ul class="mp-card" style="background:none;border:none;padding:0">
+              <li>Max Loss = Premium</li>
+              <li>Profit unlimited</li>
+              <li>Time decay hurts (Theta)</li>
+              <li>Need big move for profit</li>
+            </ul>
+          </div>
+          <div style="padding:12px;background:rgba(56,201,106,.08);border:1px solid rgba(56,201,106,.2);border-radius:6px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);margin-bottom:6px">SELLER (Credit)</div>
+            <ul class="mp-card" style="background:none;border:none;padding:0">
+              <li>Max Profit = Premium</li>
+              <li>Loss unlimited (naked)</li>
+              <li>Time decay helps</li>
+              <li>Need market to stay</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPTIONS GREEKS -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--purple)">🔣 Options Greeks — समझना जरूरी है</div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(168,85,247,.15);color:var(--purple)">Δ</div>
+          <div class="tcontent"><div class="t-title">Delta — Price Sensitivity</div><div class="t-desc">Underlying ₹1 move पर option कितना बदलेगा। ATM call delta ≈ 0.5। ITM delta > 0.5। OTM delta &lt; 0.5।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(168,85,247,.15);color:var(--purple)">Θ</div>
+          <div class="tcontent"><div class="t-title">Theta — Time Decay (दुश्मन buyers का)</div><div class="t-desc">रोज़ option की value घटती है। Expiry के पास यह तेज़ होता है। Buyers के लिए time enemy है। Sellers के लिए friend।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(168,85,247,.15);color:var(--purple)">IV</div>
+          <div class="tcontent"><div class="t-title">Implied Volatility — Option का दिल</div><div class="t-desc">High IV = expensive options। Budget/events से पहले IV बढ़ती है। Event के बाद IV crash (IV Crush) → option buyers को double loss।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(168,85,247,.15);color:var(--purple)">Γ</div>
+          <div class="tcontent"><div class="t-title">Gamma — Delta की speed</div><div class="t-desc">ATM options में gamma highest होता है। Expiry के पास gamma explosive हो जाता है — छोटा move, बड़ा P&L change।</div></div>
+        </div>
+        <div class="info-box info-purple" style="margin-top:14px">
+          <div class="info-ttl" style="color:var(--purple)">💡 Practical Rule</div>
+          <p>Options buy करो जब <strong>IV low</strong> हो और बड़ा move expect हो। Options sell करो जब <strong>IV high</strong> हो और range-bound market हो।</p>
+        </div>
+      </div>
+
+      <!-- OPTION STRATEGIES -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--purple)">📐 Best Option Strategies</div>
+        <div class="setup-card">
+          <div class="setup-name">Strategy 1 — Long Straddle</div>
+          <p style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">Big event से पहले — जब direction नहीं पता लेकिन बड़ा move confident हो</p>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">ACTION</div><div class="setup-val">ATM Call + ATM Put Buy</div></div>
+            <div class="setup-field"><div class="setup-label">PROFIT</div><div class="setup-val">Any big move (up or down)</div></div>
+            <div class="setup-field"><div class="setup-label">LOSS</div><div class="setup-val">Both premiums if no move</div></div>
+            <div class="setup-field"><div class="setup-label">WHEN</div><div class="setup-val">Low IV + Event near</div></div>
+          </div>
+        </div>
+        <div class="setup-card">
+          <div class="setup-name">Strategy 2 — Bull Call Spread</div>
+          <p style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">Limited risk, limited reward — controlled directional bet</p>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">ACTION</div><div class="setup-val">Buy lower strike Call + Sell higher strike Call</div></div>
+            <div class="setup-field"><div class="setup-label">PROFIT</div><div class="setup-val">If price > higher strike</div></div>
+            <div class="setup-field"><div class="setup-label">MAX LOSS</div><div class="setup-val">Net premium paid</div></div>
+            <div class="setup-field"><div class="setup-label">WHEN</div><div class="setup-val">Moderately bullish view</div></div>
+          </div>
+        </div>
+        <div class="setup-card">
+          <div class="setup-name">Strategy 3 — Iron Condor (Sell Strategy)</div>
+          <p style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">Range-bound market में premium collect करो</p>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">ACTION</div><div class="setup-val">Sell OTM Call + Put, Buy further OTM</div></div>
+            <div class="setup-field"><div class="setup-label">PROFIT</div><div class="setup-val">Market stays in range</div></div>
+            <div class="setup-field"><div class="setup-label">MAX LOSS</div><div class="setup-val">Defined, limited</div></div>
+            <div class="setup-field"><div class="setup-label">WHEN</div><div class="setup-val">High IV + No events</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FNO CHALLENGES -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--purple)">⚠ F&O के असली Dangers</div>
+        <div class="challenge-item">
+          <div class="ch-title">Danger 1 — IV Crush (Event Play जाल)</div>
+          <div class="ch-sol">Budget से 2 दिन पहले Nifty ATM call ₹120 पर buy किया। Budget आया, Nifty 200 pts ऊपर गया, लेकिन option ₹80 पर था — IV crash हो गई। <span>Fix: Event के ठीक पहले options buy मत करो। Results के बाद direction clear हो तो momentum play करो।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Danger 2 — Weekly Expiry Trap</div>
+          <div class="ch-sol">गुरुवार को OTM options buy करना = lottery ticket। Time decay बहुत fast होती है। <span>Fix: Expiry के 2-3 दिन पहले ही options sell करो। Buyers: minimum 10-15 days expiry।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Danger 3 — Naked Selling</div>
+          <div class="ch-sol">Options बेचना और hedge नहीं लेना। एक wrong move पर account wipeout। <span>Fix: हमेशा spread strategies। Naked selling = account ruin waiting to happen।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Danger 4 — Over-Leveraging Futures</div>
+          <div class="ch-sol">₹50,000 margin से ₹5L का Nifty Futures position। 1% against move = ₹5,000 loss (10% of capital)। <span>Fix: Futures में max 1 lot per ₹2-3L capital।</span></div>
+        </div>
+      </div>
+
+      <!-- F&O RULES -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--purple)">📏 F&O Master Rules</div>
+        <div class="rule-item"><div class="rule-num">R01</div><div class="rule-text"><strong>Greeks समझे बिना F&O नहीं</strong> — blindly options buy करना lottery है</div></div>
+        <div class="rule-item"><div class="rule-num">R02</div><div class="rule-text"><strong>ATM options prefer करो</strong> — OTM cheap लगते हैं लेकिन 95% expire worthless</div></div>
+        <div class="rule-item"><div class="rule-num">R03</div><div class="rule-text"><strong>IV चेक करो entry से पहले</strong> — India VIX > 20 है तो options expensive हैं</div></div>
+        <div class="rule-item"><div class="rule-num">R04</div><div class="rule-text"><strong>Spread strategies prefer</strong> — naked buying/selling रोको</div></div>
+        <div class="rule-item"><div class="rule-num">R05</div><div class="rule-text"><strong>Expiry से 3-4 days पहले सब close</strong> — last minute gamma risk extreme होता है</div></div>
+        <div class="rule-item"><div class="rule-num">R06</div><div class="rule-text"><strong>Hedging mandatory</strong> — अगर index short हो तो कुछ calls hold करो</div></div>
+        <div class="rule-item"><div class="rule-num">R07</div><div class="rule-text"><strong>Budget, RBI, FOMC dates पर extra caution</strong> — या position neutral रखो</div></div>
+        <div class="rule-item"><div class="rule-num">R08</div><div class="rule-text"><strong>Futures में SL mandatory</strong> — options में max loss defined होता है, futures में नहीं</div></div>
+      </div>
+
+      <!-- CAPITAL -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--purple)">💰 F&O Capital Plan</div>
+        <div class="info-box info-red">
+          <div class="info-ttl" style="color:var(--red)">⚠ Warning</div>
+          <p>SEBI report 2024: 89.7% F&O traders ने पैसे खोए। Average annual loss: <strong>₹1.1 Lakh per person।</strong> यह serious business है, gambling नहीं।</p>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(168,85,247,.15);color:var(--purple)">1</div>
+          <div class="tcontent"><div class="t-title">Learning Capital — ₹50,000</div><div class="t-desc">Smallest lot size में practice। Nifty weekly options की बजाय Nifty monthly। Mistakes यहाँ करो।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(168,85,247,.15);color:var(--purple)">2</div>
+          <div class="tcontent"><div class="t-title">Active Trading — ₹2-5 Lakh</div><div class="t-desc">Option buying: max 5% per trade। Option selling: margin requirements पूरी capital से manage।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(168,85,247,.15);color:var(--purple)">3</div>
+          <div class="tcontent"><div class="t-title">Professional — ₹10L+</div><div class="t-desc">Multi-strategy approach। Selling strategies + hedges। Monthly consistent 3-5% target।</div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /fno panel -->
+
+  <!-- ═══ SWING PANEL ═══ -->
+  <div class="type-panel" id="panel-swing">
+    <div class="mp-hero mp-swing">
+      <div class="mp-header">
+        <div class="mp-icon">🌊</div>
+        <div>
+          <div class="mp-title" style="color:var(--blue)">Swing Trading</div>
+          <div class="mp-tagline">2 दिन से 2-3 हफ्ते तक hold — trend की wave पर सवार होना</div>
+          <div class="mp-badges">
+            <span class="badge b-blue">MEDIUM RISK</span>
+            <span class="badge b-gold">PART TIME FRIENDLY</span>
+            <span class="badge b-green">BEST RISK:REWARD</span>
+            <span class="badge b-blue">TREND FOLLOWING</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px">
+        <div class="res-item"><div class="res-v" style="color:var(--blue)">2-20</div><div class="res-l">Days holding period</div></div>
+        <div class="res-item"><div class="res-v">₹50k+</div><div class="res-l">Min capital</div></div>
+        <div class="res-item"><div class="res-v">1:3+</div><div class="res-l">Min Risk:Reward</div></div>
+        <div class="res-item"><div class="res-v">45%</div><div class="res-l">Win rate enough</div></div>
+        <div class="res-item"><div class="res-v">30-60</div><div class="res-l">Min / day</div></div>
+        <div class="res-item"><div class="res-v">EOD</div><div class="res-l">Analysis after market</div></div>
+      </div>
+    </div>
+
+    <div class="mp-grid">
+      <!-- WHAT IS SWING -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--blue)">📖 Swing Trading क्यों Best है?</div>
+        <p style="margin-bottom:14px;font-size:.875rem;color:var(--txt2)">Swing trading सबसे <strong style="color:var(--txt)">balanced approach</strong> है। Job करते हुए भी possible। रात को analysis करो, morning में order set करो। Screen के सामने घंटों बैठना जरूरी नहीं।</p>
+        <div class="info-box info-blue">
+          <div class="info-ttl" style="color:var(--blue)">💡 Why Swing Works</div>
+          <p>HFT और algos short-term में dominant हैं। लेकिन <strong>multi-day trends</strong> में retail trader भी participate कर सकता है। Brokerage का impact कम होता है (कम trades)। Risk:Reward ratio बेहतर होता है।</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+          <div style="padding:12px;background:var(--green-d);border:1px solid rgba(56,201,106,.2);border-radius:6px">
+            <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--green);margin-bottom:6px">✅ ADVANTAGES</div>
+            <ul class="mp-card" style="background:none;border:none;padding:0"><li>Part-time possible</li><li>Lower stress</li><li>Better R:R (1:3-5)</li><li>Less brokerage</li><li>Clear setups</li></ul>
+          </div>
+          <div style="padding:12px;background:var(--red-d);border:1px solid rgba(232,64,64,.2);border-radius:6px">
+            <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--red);margin-bottom:6px">❌ CHALLENGES</div>
+            <ul class="mp-card" style="background:none;border:none;padding:0"><li>Overnight gap risk</li><li>News events disrupt</li><li>Patience needed</li><li>Trend identification</li><li>Position management</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SWING SETUPS -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--blue)">🎯 Best Swing Setups</div>
+        <div class="setup-card">
+          <div class="setup-name">Setup 1 — Breakout with Volume</div>
+          <p style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">Strong resistance break + volume surge → momentum swing</p>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">CONDITION</div><div class="setup-val">52-week high breakout / key resistance break</div></div>
+            <div class="setup-field"><div class="setup-label">ENTRY</div><div class="setup-val">Breakout candle close + 2-3% buffer</div></div>
+            <div class="setup-field"><div class="setup-label">SL</div><div class="setup-val">Below breakout candle low</div></div>
+            <div class="setup-field"><div class="setup-label">TARGET</div><div class="setup-val">3× risk distance</div></div>
+          </div>
+        </div>
+        <div class="setup-card">
+          <div class="setup-name">Setup 2 — Pullback to EMA</div>
+          <p style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">Strong trend में, 20-EMA पर pullback → continuation entry</p>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">CONDITION</div><div class="setup-val">Stock above 20 & 50 EMA, trending</div></div>
+            <div class="setup-field"><div class="setup-label">ENTRY</div><div class="setup-val">EMA touch + reversal candle (hammer/engulf)</div></div>
+            <div class="setup-field"><div class="setup-label">SL</div><div class="setup-val">Below 20 EMA (close basis)</div></div>
+            <div class="setup-field"><div class="setup-label">TARGET</div><div class="setup-val">Previous high / 3× risk</div></div>
+          </div>
+        </div>
+        <div class="setup-card">
+          <div class="setup-name">Setup 3 — Momentum Surge (SEPA Style)</div>
+          <p style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">Minervini-style VCP (Volatility Contraction Pattern)</p>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">PATTERN</div><div class="setup-val">Contracting price swings, lower volume dips</div></div>
+            <div class="setup-field"><div class="setup-label">ENTRY</div><div class="setup-val">Pivot point breakout + volume 40%+ above avg</div></div>
+            <div class="setup-field"><div class="setup-label">SL</div><div class="setup-val">Tight — below pivot low (7-8%)</div></div>
+            <div class="setup-field"><div class="setup-label">TARGET</div><div class="setup-val">20-30% move expected</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SWING PROCESS -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--blue)">🔄 Swing Trading Process</div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(74,158,232,.15);color:var(--blue)">1</div>
+          <div class="tcontent"><div class="t-title">Weekend — Stock Scanning (2-3 घंटे)</div><div class="t-desc">1500+ stocks में से top 10-15 setup identify करो। Screener use करो (Chartink, Trade Brains)। Fundamentally decent + technically strong।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(74,158,232,.15);color:var(--blue)">2</div>
+          <div class="tcontent"><div class="t-title">Evening Analysis (30 min/day)</div><div class="t-desc">Market बंद होने के बाद EOD charts देखो। Setup trigger हुआ? Next day का order set करो (buy limit orders)।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(74,158,232,.15);color:var(--blue)">3</div>
+          <div class="tcontent"><div class="t-title">Morning — Order Execution (15 min)</div><div class="t-desc">Pre-planned orders check करो। Impulsive entries नहीं। अगर setup invalid हो गया — cancel order।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(74,158,232,.15);color:var(--blue)">4</div>
+          <div class="tcontent"><div class="t-title">Holding — Trail Stop Loss</div><div class="t-desc">Position hold करते समय SL trail करो। 2-3 days बाद, अगर position up है, SL move करो breakeven पर।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(74,158,232,.15);color:var(--blue)">5</div>
+          <div class="tcontent"><div class="t-title">Exit — Target या Trailing SL hit</div><div class="t-desc">Target hit = full exit। या trailing SL hit = exit। Partial profit booking = 50% target पर exit, बाकी trail।</div></div>
+        </div>
+      </div>
+
+      <!-- SWING CHALLENGES -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--blue)">⚠ Swing के Unique Challenges</div>
+        <div class="challenge-item">
+          <div class="ch-title">Challenge 1 — Gap Down Risk</div>
+          <div class="ch-sol">Holding overnight है, subah 5% gap down। SL already cross हो गई। <span>Fix: Result/event dates check करो। Position size छोटी रखो। Circuit breaker stocks avoid।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Challenge 2 — Trend Change नहीं पहचाना</div>
+          <div class="ch-sol">Uptrend में swing trade लिया — market ने trend बदला, loss बढ़ता गया। <span>Fix: Nifty/Sensex trend check करो। Bearish market में swing buying बंद।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Challenge 3 — Impatience</div>
+          <div class="ch-sol">Setup valid है, trade profitable है, लेकिन धीरे move हो रही है — early exit कर दिया। <span>Fix: Exit rules pre-define करो। "Good enough profit" की बीमारी से बचो।</span></div>
+        </div>
+      </div>
+
+      <!-- SWING RULES -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--blue)">📏 Swing Trading Rules</div>
+        <div class="rule-item"><div class="rule-num">R01</div><div class="rule-text"><strong>Market trend पहले check करो</strong> — bearish market में bullish swings avoid</div></div>
+        <div class="rule-item"><div class="rule-num">R02</div><div class="rule-text"><strong>Sector rotation देखो</strong> — जिस sector में FII buying हो, वहाँ swing trades</div></div>
+        <div class="rule-item"><div class="rule-num">R03</div><div class="rule-text"><strong>Max 5-7 positions एक साथ</strong> — overexposure नहीं</div></div>
+        <div class="rule-item"><div class="rule-num">R04</div><div class="rule-text"><strong>2% per trade risk max</strong> — total portfolio risk 10-15%</div></div>
+        <div class="rule-item"><div class="rule-num">R05</div><div class="rule-text"><strong>Weekly options expiry dates check</strong> — high volatility days में hold करना risky</div></div>
+        <div class="rule-item"><div class="rule-num">R06</div><div class="rule-text"><strong>Partial exit strategy</strong> — 50% first target पर, balance trail</div></div>
+        <div class="rule-item"><div class="rule-num">R07</div><div class="rule-text"><strong>Volume confirmation mandatory</strong> — low volume breakouts fake होते हैं</div></div>
+        <div class="rule-item"><div class="rule-num">R08</div><div class="rule-text"><strong>Fundamentally decent stocks only</strong> — penny stocks में swing = gambling</div></div>
+      </div>
+
+      <!-- SWING TOOLKIT -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--blue)">📊 Swing Trader Toolkit</div>
+        <div class="meter-row"><div class="meter-label">Weekly Chart</div><div class="meter-bar"><div class="meter-fill" style="width:95%;background:var(--blue)"></div></div><div class="meter-val">Must</div></div>
+        <div class="meter-row"><div class="meter-label">Daily Chart</div><div class="meter-bar"><div class="meter-fill" style="width:95%;background:var(--blue)"></div></div><div class="meter-val">Must</div></div>
+        <div class="meter-row"><div class="meter-label">50 & 200 EMA</div><div class="meter-bar"><div class="meter-fill" style="width:90%;background:var(--blue)"></div></div><div class="meter-val">Must</div></div>
+        <div class="meter-row"><div class="meter-label">Relative Strength</div><div class="meter-bar"><div class="meter-fill" style="width:85%;background:var(--blue)"></div></div><div class="meter-val">High</div></div>
+        <div class="meter-row"><div class="meter-label">Volume (Avg 50d)</div><div class="meter-bar"><div class="meter-fill" style="width:88%;background:var(--blue)"></div></div><div class="meter-val">Must</div></div>
+        <div class="meter-row"><div class="meter-label">RSI (Overbought/sold)</div><div class="meter-bar"><div class="meter-fill" style="width:70%;background:var(--cyan)"></div></div><div class="meter-val">Medium</div></div>
+        <div class="meter-row"><div class="meter-label">Screener (Chartink)</div><div class="meter-bar"><div class="meter-fill" style="width:80%;background:var(--blue)"></div></div><div class="meter-val">High</div></div>
+        <div class="info-box info-blue" style="margin-top:14px">
+          <div class="info-ttl" style="color:var(--blue)">🎯 Screening Criteria Example</div>
+          <p>Close > 200 EMA AND RSI > 60 AND Volume > 1.5× 50-day avg AND Near 52-week high — यह filter करने के बाद quality setups मिलते हैं।</p>
+        </div>
+      </div>
+    </div>
+  </div><!-- /swing panel -->
+
+  <!-- ═══ DELIVERY PANEL ═══ -->
+  <div class="type-panel" id="panel-delivery">
+    <div class="mp-hero mp-delivery">
+      <div class="mp-header">
+        <div class="mp-icon">🏛</div>
+        <div>
+          <div class="mp-title" style="color:var(--green)">Delivery / Long-term Investing</div>
+          <div class="mp-tagline">महीनों से सालों तक hold — कंपनी के साथ grow करना</div>
+          <div class="mp-badges">
+            <span class="badge b-green">LOWEST RISK (LONG TERM)</span>
+            <span class="badge b-gold">WEALTH BUILDING</span>
+            <span class="badge b-green">TAX EFFICIENT</span>
+            <span class="badge b-blue">BEGINNER FRIENDLY</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px">
+        <div class="res-item"><div class="res-v" style="color:var(--green)">1yr+</div><div class="res-l">Holding period</div></div>
+        <div class="res-item"><div class="res-v">₹10k</div><div class="res-l">Min capital (SIP)</div></div>
+        <div class="res-item"><div class="res-v">15-20%</div><div class="res-l">Annual target CAGR</div></div>
+        <div class="res-item"><div class="res-v">10%</div><div class="res-l">LTCG Tax (>₹1L)</div></div>
+        <div class="res-item"><div class="res-v">Monthly</div><div class="res-l">Review frequency</div></div>
+        <div class="res-item"><div class="res-v">Low</div><div class="res-l">Time required</div></div>
+      </div>
+    </div>
+
+    <div class="mp-grid">
+      <!-- DELIVERY INTRO -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--green)">📖 Delivery क्यों सबसे ज़्यादा Profitable है?</div>
+        <p style="font-size:.875rem;color:var(--txt2);margin-bottom:14px">Rakesh Jhunjhunwala ने ₹5,000 से ₹10,000+ crore बनाए — delivery investing से। Peter Lynch ने कहा: "The stock market is a device for transferring money from the impatient to the patient."</p>
+        <div class="info-box info-green">
+          <div class="info-ttl" style="color:var(--green)">📊 Power of Compounding</div>
+          <p>₹1L investment, 20% CAGR:<br>
+          <strong style="color:var(--txt)">5 साल → ₹2.49L | 10 साल → ₹6.19L | 20 साल → ₹38.3L</strong><br>
+          यह magic है — time + right stocks + patience।</p>
+        </div>
+        <div class="info-box info-gold">
+          <div class="info-ttl" style="color:var(--gold)">⚡ Key Difference</div>
+          <p>Intraday = हर रोज़ fight करो। Delivery = सही कंपनी चुनो, फिर <strong>time को काम करने दो।</strong></p>
+        </div>
+      </div>
+
+      <!-- FUNDAMENTAL ANALYSIS -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--green)">🔍 Stock Select करने का Framework</div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(56,201,106,.15);color:var(--green)">1</div>
+          <div class="tcontent"><div class="t-title">Business Quality Check</div><div class="t-desc">क्या यह business 10 साल बाद भी relevant होगा? Moat (competitive advantage) क्या है? Brand, patents, network effect?</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(56,201,106,.15);color:var(--green)">2</div>
+          <div class="tcontent"><div class="t-title">Financial Health</div><div class="t-desc">Revenue growth >15% consistently। ROE >15%। Debt-to-Equity &lt;1। Operating margin improving। Free cash flow positive।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(56,201,106,.15);color:var(--green)">3</div>
+          <div class="tcontent"><div class="t-title">Management Quality</div><div class="t-desc">Promoter holding >40-50% (skin in game)। Promoter pledging कम। Past में capital allocation history देखो। Honest with investors?</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(56,201,106,.15);color:var(--green)">4</div>
+          <div class="tcontent"><div class="t-title">Valuation Check</div><div class="t-desc">P/E vs peers और sector average compare। PEG Ratio &lt;1 (ideal)। EV/EBITDA reasonable। Fair value calculate करो।</div></div>
+        </div>
+        <div class="timeline-step">
+          <div class="tnum" style="background:rgba(56,201,106,.15);color:var(--green)">5</div>
+          <div class="tcontent"><div class="t-title">Entry Timing</div><div class="t-desc">Technical chart भी देखो। 52-week high breakout या support retest पर entry। SIP approach: हर dip पर थोड़ा-थोड़ा buy।</div></div>
+        </div>
+      </div>
+
+      <!-- KEY METRICS -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--green)">📊 Key Metrics जो हर Investor को पता होने चाहिए</div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">P/E</div><div class="rule-text"><strong>Price to Earnings:</strong> Stock कितने साल की earnings पर trade हो रहा है। Sector average से compare करो। अकेले P/E की value नहीं।</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">ROE</div><div class="rule-text"><strong>Return on Equity:</strong> Company अपने shareholders के पैसे पर कितना return दे रही है। >15% = good।</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">FCF</div><div class="rule-text"><strong>Free Cash Flow:</strong> Business कितना actual cash generate कर रहा है। यह manipulate करना मुश्किल है।</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">D/E</div><div class="rule-text"><strong>Debt-to-Equity:</strong> Company पर कितना कर्ज़ है। Capital-intensive sectors में थोड़ा allowed। IT/FMCG में 0 best।</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">PEG</div><div class="rule-text"><strong>Price/Earnings to Growth:</strong> P/E ÷ Growth Rate। PEG &lt;1 = undervalued। यह P/E से ज़्यादा accurate है।</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">OPM</div><div class="rule-text"><strong>Operating Profit Margin:</strong> Core business कितना profitable है। Improving OPM = scaling होना। Declining = warning।</div></div>
+        <div class="info-box info-green" style="margin-top:14px">
+          <div class="info-ttl" style="color:var(--green)">🔧 Free Tools</div>
+          <p>Screener.in, Tijori Finance, Tickertape — यहाँ सारे financial data free में मिलते हैं।</p>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO BUILDING -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--green)">🗂 Portfolio Building Strategy</div>
+        <div class="setup-card">
+          <div class="setup-name">Conservative Portfolio (Low Risk)</div>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">LARGE CAP</div><div class="setup-val">60% — Blue chips, Nifty 50</div></div>
+            <div class="setup-field"><div class="setup-label">MID CAP</div><div class="setup-val">25% — Nifty Midcap 150</div></div>
+            <div class="setup-field"><div class="setup-label">SMALL CAP</div><div class="setup-val">10% — High conviction</div></div>
+            <div class="setup-field"><div class="setup-label">CASH/GOLD</div><div class="setup-val">5% — For opportunities</div></div>
+          </div>
+        </div>
+        <div class="setup-card">
+          <div class="setup-name">Aggressive Growth Portfolio</div>
+          <div class="setup-grid">
+            <div class="setup-field"><div class="setup-label">MID CAP</div><div class="setup-val">40% — Emerging leaders</div></div>
+            <div class="setup-field"><div class="setup-label">SMALL CAP</div><div class="setup-val">35% — Multibagger hunt</div></div>
+            <div class="setup-field"><div class="setup-label">LARGE CAP</div><div class="setup-val">15% — Anchor</div></div>
+            <div class="setup-field"><div class="setup-label">THEMATIC</div><div class="setup-val">10% — EV, AI, Defence</div></div>
+          </div>
+        </div>
+        <div class="info-box info-gold" style="margin-top:14px">
+          <div class="info-ttl" style="color:var(--gold)">💡 SIP Strategy</div>
+          <p>Monthly fixed amount invest करो — bull में भी, bear में भी। Bear market SIPs सबसे ज़्यादा profitable होते हैं (average cost कम होता है)।</p>
+        </div>
+      </div>
+
+      <!-- DELIVERY CHALLENGES -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--green)">⚠ Investor Mistakes</div>
+        <div class="challenge-item">
+          <div class="ch-title">Mistake 1 — Tips पर invest करना</div>
+          <div class="ch-sol">WhatsApp tip "यह stock 10x होगा" → बिना research buy → stock 70% गिरा। <span>Fix: खुद research करो। Conviction बिना invest नहीं।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Mistake 2 — Falling Knife Catch</div>
+          <div class="ch-sol">"यह stock सस्ता हो गया" — fundamentally broken stock buy करना। <span>Fix: सस्ता ≠ undervalued। Business quality check करो।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Mistake 3 — Over-Diversification</div>
+          <div class="ch-sol">40 stocks portfolio में — हर stock 2.5% है, एक multibagger भी impact नहीं करता। <span>Fix: 15-20 stocks maximum। High conviction bets।</span></div>
+        </div>
+        <div class="challenge-item">
+          <div class="ch-title">Mistake 4 — Market timing करना</div>
+          <div class="ch-sol">"Market गिरेगा फिर buy करूँगा" — perfect bottom कभी नहीं मिलता। <span>Fix: SIP approach। Time in market > timing the market।</span></div>
+        </div>
+      </div>
+
+      <!-- DELIVERY RULES -->
+      <div class="mp-card">
+        <div class="mp-card-title" style="color:var(--green)">📏 Long-term Investor Rules</div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">R01</div><div class="rule-text"><strong>Business समझे बिना invest नहीं</strong> — "What does this company do?" का जवाब पता हो</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">R02</div><div class="rule-text"><strong>5-10 साल hold करने का plan हो</strong> — 1 साल में exit plan वाले investor नहीं हैं</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">R03</div><div class="rule-text"><strong>Annual report पढ़ो</strong> — Management discussion, cash flow, notes to accounts</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">R04</div><div class="rule-text"><strong>Portfolio 3 months में एक बार review</strong> — रोज़ price check करना = anxiety, no value</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">R05</div><div class="rule-text"><strong>Sell rules define करो</strong> — Price target, fundamental deterioration, better opportunity</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">R06</div><div class="rule-text"><strong>Bear market में extra buy करो</strong> — यही long-term wealth बनाने का time है</div></div>
+        <div class="rule-item"><div class="rule-num" style="color:var(--green)">R07</div><div class="rule-text"><strong>Dividend reinvest करो</strong> — compounding accelerate होती है</div></div>
+      </div>
+    </div>
+  </div><!-- /delivery panel -->
+
+</div><!-- /sec -->
+</div><!-- /sec-alt -->
+
+<!-- ═══════════════ COMPARE ═══════════════ -->
+<section>
+<span id="compare" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">📊 Side-by-Side Comparison</span>
+  <h2 class="stitle rv">चारों Trading Types — Complete Comparison</h2>
+  <p class="sdesc rv">एक नज़र में देखो — कौन सा type तुम्हारी situation, skill, और goal से match करता है।</p>
+  <div class="cmp-wrap rv">
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>⚡ Intraday</th>
+          <th>🎯 F&O</th>
+          <th>🌊 Swing</th>
+          <th>🏛 Delivery</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Difficulty Level</td><td><span class="badge b-red">Hardest</span></td><td><span class="badge b-red">Very Hard</span></td><td><span class="badge b-blue">Medium</span></td><td><span class="badge b-green">Easier</span></td></tr>
+        <tr><td>Time Required</td><td>6+ hrs/day</td><td>4-6 hrs/day</td><td>1-2 hrs/day</td><td>2-4 hrs/month</td></tr>
+        <tr><td>Min Capital (Practical)</td><td>₹50,000+</td><td>₹1 Lakh+</td><td>₹50,000+</td><td>₹10,000 SIP</td></tr>
+        <tr><td>Risk Level</td><td><span class="badge b-red">Very High</span></td><td><span class="badge b-red">Extreme</span></td><td><span class="badge b-blue">Medium</span></td><td><span class="badge b-green">Low-Medium</span></td></tr>
+        <tr><td>Profit Potential</td><td>Monthly 3-8%</td><td>Monthly 5-20%</td><td>Monthly 3-6%</td><td>Annual 15-25%</td></tr>
+        <tr><td>Tax (Profits)</td><td>30% (short term)</td><td>30% (short term)</td><td>15% (>1yr) / 30%</td><td>10% LTCG (>₹1L)</td></tr>
+        <tr><td>Suitable For</td><td>Full-time only</td><td>Experienced traders</td><td>Part-timers</td><td>Everyone</td></tr>
+        <tr><td>Overnight Risk</td><td><span class="badge b-green">None</span></td><td><span class="badge b-red">High</span></td><td><span class="badge b-blue">Medium</span></td><td><span class="badge b-gold">Accepted</span></td></tr>
+        <tr><td>Learning Curve</td><td>2-3 years</td><td>3-5 years</td><td>1-2 years</td><td>6-12 months</td></tr>
+        <tr><td>Emotional Stress</td><td><span class="badge b-red">Extreme</span></td><td><span class="badge b-red">Very High</span></td><td><span class="badge b-blue">Medium</span></td><td><span class="badge b-green">Low</span></td></tr>
+        <tr><td>% Profitable Traders</td><td>~5-10%</td><td>~1-3%</td><td>~20-30%</td><td>~60-70%*</td></tr>
+        <tr><td>Job Compatible?</td><td><span class="badge b-red">No</span></td><td><span class="badge b-red">Difficult</span></td><td><span class="badge b-green">Yes</span></td><td><span class="badge b-green">Yes</span></td></tr>
+        <tr><td>Brokerage Impact</td><td><span class="badge b-red">Very High</span></td><td><span class="badge b-blue">Medium</span></td><td><span class="badge b-green">Low</span></td><td><span class="badge b-green">Very Low</span></td></tr>
+        <tr><td>Best Market Condition</td><td>Trending days</td><td>High volatility</td><td>Uptrend</td><td>Any (long enough)</td></tr>
+        <tr><td>Beginner Recommended?</td><td><span class="badge b-red">No</span></td><td><span class="badge b-red">Absolutely No</span></td><td><span class="badge b-gold">With guidance</span></td><td><span class="badge b-green">Yes</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.75rem;color:var(--txt2);margin-top:14px">* Delivery investing profitable % long-term horizon (5+ years) पर based है। Short-term delivery trades भी lose करते हैं।</p>
+</section>
+
+<!-- ═══════════════ WHICH ONE FOR ME ═══════════════ -->
+<div class="sec-alt">
+<span id="chooseme" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+<div class="sec">
+  <span class="stag">🎯 Personalized Guidance</span>
+  <h2 class="stitle rv">मेरे लिए कौन सा Trading Type सही है?</h2>
+  <p class="sdesc rv">अपनी situation honestly assess करो — यह quiz तुम्हें सही direction देगा।</p>
+  <div class="selector-wrap rv" id="chooserWrap">
+    <div class="sel-q">Q1 — आपके पास market hours में कितना समय है?</div>
+    <div class="sel-options">
+      <div class="sel-opt" onclick="pickOpt(this,0,0)">पूरा दिन free हूँ — market hours में screen के सामने बैठ सकता हूँ</div>
+      <div class="sel-opt" onclick="pickOpt(this,0,1)">2-3 घंटे निकाल सकता हूँ</div>
+      <div class="sel-opt" onclick="pickOpt(this,0,2)">सिर्फ शाम को — job/business के बाद</div>
+      <div class="sel-opt" onclick="pickOpt(this,0,3)">बहुत कम time — monthly review ही possible है</div>
+    </div>
+    <div class="sel-q">Q2 — आपके पास कितना Risk Capital है? (जो lose होने पर भी life affect नहीं होगी)</div>
+    <div class="sel-options">
+      <div class="sel-opt" onclick="pickOpt(this,1,0)">₹10,000 से ₹50,000</div>
+      <div class="sel-opt" onclick="pickOpt(this,1,1)">₹50,000 से ₹2 Lakh</div>
+      <div class="sel-opt" onclick="pickOpt(this,1,2)">₹2 Lakh से ₹10 Lakh</div>
+      <div class="sel-opt" onclick="pickOpt(this,1,3)">₹10 Lakh से ज़्यादा</div>
+    </div>
+    <div class="sel-q">Q3 — आप कितना risk tolerance रखते हो?</div>
+    <div class="sel-options">
+      <div class="sel-opt" onclick="pickOpt(this,2,0)">बहुत कम — नींद न आए ऐसा stress नहीं चाहिए</div>
+      <div class="sel-opt" onclick="pickOpt(this,2,1)">Medium — कुछ ups-downs handle कर सकता हूँ</div>
+      <div class="sel-opt" onclick="pickOpt(this,2,2)">High — aggressive हूँ, calculated risks लेता हूँ</div>
+      <div class="sel-opt" onclick="pickOpt(this,2,3)">बहुत high — maximum returns चाहिए, risk समझता हूँ</div>
+    </div>
+    <div class="sel-q">Q4 — आपका मुख्य goal क्या है?</div>
+    <div class="sel-options">
+      <div class="sel-opt" onclick="pickOpt(this,3,0)">Wealth build करना — 10-20 साल में financially free</div>
+      <div class="sel-opt" onclick="pickOpt(this,3,1)">Monthly extra income — side income चाहिए</div>
+      <div class="sel-opt" onclick="pickOpt(this,3,2)">Job replace करना — full-time trader बनना</div>
+      <div class="sel-opt" onclick="pickOpt(this,3,3)">Fast returns — aggressive compounding</div>
+    </div>
+    <div class="sel-q">Q5 — आपका trading/market experience कितना है?</div>
+    <div class="sel-options">
+      <div class="sel-opt" onclick="pickOpt(this,4,0)">बिल्कुल नया — basics सीख रहा हूँ</div>
+      <div class="sel-opt" onclick="pickOpt(this,4,1)">6 months - 1 year — कुछ experience है</div>
+      <div class="sel-opt" onclick="pickOpt(this,4,2)">1-3 साल — decent understanding है</div>
+      <div class="sel-opt" onclick="pickOpt(this,4,3)">3+ साल — strong understanding है</div>
+    </div>
+    <button class="sel-btn" onclick="runChooser()">🎯 मेरा Trading Type बताओ</button>
+    <div class="sel-result" id="chooserResult">
+      <div class="sel-res-icon" id="chooserIcon"></div>
+      <div class="sel-res-title" id="chooserTitle"></div>
+      <div class="sel-res-why" id="chooserWhy"></div>
+      <div class="sel-res-warn" id="chooserWarn"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ REALITY ═══════════════ -->
+<section>
+<span id="reality" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">📊 SEBI Data</span>
+  <h2 class="stitle rv">वो सच्चाई जो Broker नहीं बताते</h2>
+  <p class="sdesc rv">SEBI की official reports 2023-24 पर based — हर number verified।</p>
+  <div class="rdata-grid rv">
+    <div class="rdata-card rt-r"><div class="rdata-num">89.7%</div><div class="rdata-label">F&O Traders जो पैसे हारे<br><small>FY 2023-24 (SEBI Report)</small></div></div>
+    <div class="rdata-card rt-gold"><div class="rdata-num">₹1.1L</div><div class="rdata-label">Average Annual Loss Per F&O Trader<br><small>Net of all costs</small></div></div>
+    <div class="rdata-card rt-g"><div class="rdata-num">1-3%</div><div class="rdata-label">Consistently Profitable (3yr+)<br><small>Real edge वाले traders</small></div></div>
+    <div class="rdata-card rt-b"><div class="rdata-num">72L+</div><div class="rdata-label">Active F&O Retail Traders<br><small>FY 2023-24</small></div></div>
+    <div class="rdata-card rt-p"><div class="rdata-num">₹52k</div><div class="rdata-label">Average Intraday Loss/Year<br><small>Cash segment</small></div></div>
+  </div>
+  <div class="rv" style="overflow:auto">
+    <table class="sebi-table">
+      <thead><tr><th>Trader Category</th><th>% Traders</th><th>Outcome</th><th>Primary Reason</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Heavy Loss (>50% capital)</td><td><span class="badge b-red">~45%</span></td><td>Market छोड़ देते हैं</td><td>Overtrading + No SL</td><td>Risk Management</td></tr>
+        <tr><td>Moderate Loss (10-50%)</td><td><span class="badge b-red">~35%</span></td><td>फिर-फिर try करते हैं</td><td>Revenge Trading</td><td>Daily Loss Limit</td></tr>
+        <tr><td>Breakeven / Tiny Gain</td><td><span class="badge b-gold">~12%</span></td><td>Brokerage profit खाती है</td><td>No Edge</td><td>Backtest Strategy</td></tr>
+        <tr><td>Consistently Profitable</td><td><span class="badge b-green">1-3%</span></td><td>Real wealth building</td><td>System + Discipline</td><td>Already doing it ✓</td></tr>
+        <tr><td>Elite Professional</td><td><span class="badge b-green">&lt;0.5%</span></td><td>Institutional returns</td><td>Full-time + Algo + Psychology</td><td>Years of work</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════ MISTAKES ═══════════════ -->
+<div class="sec-alt">
+<div class="sec">
+<span id="mistakes" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">❌ Critical Mistakes</span>
+  <h2 class="stitle rv">वो 7 गलतियाँ जो 90% Traders करते हैं</h2>
+  <p class="sdesc rv">हर गलती के पीछे एक psychology है — उसे समझे बिना गलती नहीं जाती।</p>
+  <div class="mis-grid rv">
+    <div class="mis-card"><div class="mis-ico">🔄</div><div class="mis-title">Overtrading</div><div class="mis-row"><div class="mis-lbl">Problem</div><p>दिन में 20-30 trades — हर candle पर entry। Dopamine की लत।</p></div><div class="mis-row"><div class="mis-lbl">Why it happens</div><p>Boredom + FOMO + "market को miss नहीं करना" की anxiety। Brain को activity चाहिए।</p></div><div class="mis-row"><div class="mis-lbl">Real Example</div><p>₹2L capital, रोज़ 15 trades → monthly brokerage+STT ₹18k → कोई trade जीते बिना capital घटता है</p></div><div class="mis-sol">✅ Fix: Max 3 trades/day hard rule। High-quality setups only — patience एक strategy है।</div></div>
+    <div class="mis-card"><div class="mis-ico">🛑</div><div class="mis-title">No Stop Loss</div><div class="mis-row"><div class="mis-lbl">Problem</div><p>"थोड़ा और wait, recover होगा" — SL नहीं लगाते।</p></div><div class="mis-row"><div class="mis-lbl">Why it happens</div><p>Ego + Denial। Unrealized loss = not real loss — यह illusion। Loss officially book करने का डर।</p></div><div class="mis-row"><div class="mis-lbl">Real Example</div><p>Nifty Put Option ₹50 पर buy, SL नहीं → expiry पर ₹0। पूरा premium गया।</p></div><div class="mis-sol">✅ Fix: Entry price set करने से पहले SL price decide करो। SL = insurance premium है।</div></div>
+    <div class="mis-card"><div class="mis-ico">😡</div><div class="mis-title">Revenge Trading</div><div class="mis-row"><div class="mis-lbl">Problem</div><p>Loss के तुरंत बाद recover करने के लिए बड़ी trade।</p></div><div class="mis-row"><div class="mis-lbl">Why it happens</div><p>Anger + Ego। "Market से बदला लूँगा।" Emotional brain logical brain को shut down करता है।</p></div><div class="mis-row"><div class="mis-lbl">Real Example</div><p>सुबह ₹10k loss → double size → शाम ₹40k total loss। एक दिन में।</p></div><div class="mis-sol">✅ Fix: Loss के बाद mandatory 2 घंटे break। Daily loss limit: 2% capital। Hit = screen off।</div></div>
+    <div class="mis-card"><div class="mis-ico">📱</div><div class="mis-title">Tips blindly follow करना</div><div class="mis-row"><div class="mis-lbl">Problem</div><p>Telegram/WhatsApp/YouTube "guaranteed tips" पर blindly trade।</p></div><div class="mis-row"><div class="mis-lbl">Why it happens</div><p>Shortcut mentality। Self-analysis से डर। "वो expert हैं" — ownership नहीं लेते।</p></div><div class="mis-row"><div class="mis-lbl">Real Example</div><p>₹5L capital, "SEBI Registered" Telegram channel follow → ₹3.2L loss in 2 months।</p></div><div class="mis-sol">✅ Fix: खुद का system। Tips को filter करो, blindly नहीं। Accountability अपनी।</div></div>
+    <div class="mis-card"><div class="mis-ico">📐</div><div class="mis-title">No Risk Management</div><div class="mis-row"><div class="mis-lbl">Problem</div><p>Random position sizing — कभी ₹500 risk, कभी ₹50,000 risk।</p></div><div class="mis-row"><div class="mis-lbl">Why it happens</div><p>Greed — "इस trade में तो पक्का है।" Overconfidence से size बढ़ाते हैं।</p></div><div class="mis-row"><div class="mis-lbl">Real Example</div><p>9 trades जीते (छोटे size), 1 trade हारे (बड़े size) → overall account -40% drawdown।</p></div><div class="mis-sol">✅ Fix: Fixed 1-2% risk per trade। हर trade: Risk Amount = Capital × 1% ÷ (Entry - SL)।</div></div>
+    <div class="mis-card"><div class="mis-ico">😰</div><div class="mis-title">Emotional Trading</div><div class="mis-row"><div class="mis-lbl">Problem</div><p>Fear में SL बहुत tight, Greed में target बदलते रहना।</p></div><div class="mis-row"><div class="mis-lbl">Why it happens</div><p>Money involved है → brain survival mode। Amygdala prefrontal cortex को override करता है।</p></div><div class="mis-row"><div class="mis-lbl">Real Example</div><p>Perfect setup, 2:1 target था — Greed से 4:1 किया, trade reverse हुआ, loss में निकले।</p></div><div class="mis-sol">✅ Fix: Pre-defined rules। "Trade during entry, not during hold।" Journaling + meditation।</div></div>
+    <div class="mis-card"><div class="mis-ico">🎲</div><div class="mis-title">Lack of System</div><div class="mis-row"><div class="mis-lbl">Problem</div><p>हर week नई strategy — RSI, MACD, price action, SMC — कभी एक भी settled नहीं।</p></div><div class="mis-row"><div class="mis-lbl">Why it happens</div><p>Impatience — एक system को 100 trades तक test नहीं करते। Quick results चाहिए।</p></div><div class="mis-row"><div class="mis-lbl">Real Example</div><p>3 साल trading, हर 2 महीने नई strategy — कोई edge नहीं बना → ₹8L total loss।</p></div><div class="mis-sol">✅ Fix: एक strategy को minimum 6 months backtesting + live testing — तब judge करो।</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ DALDAL ═══════════════ -->
+<section>
+<span id="daldal" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">🕳 Psychological Trap</span>
+  <h2 class="stitle rv">दलदल — Trader का मानसिक जाल</h2>
+  <p class="sdesc rv">यह 6 stages में होता है। अगर आप किसी stage पर हो — अभी रुको, पहचानो, वापस आओ।</p>
+  <div class="daldal-container rv">
+    <div class="dal-step d1"><div class="dal-head"><div class="dal-num">1</div><div class="dal-name" style="color:var(--green)">🌱 Beginner's Luck</div></div><div class="dal-desc">पहली 2-3 trades profit में जाती हैं। "यह तो easy है!" — market की असलियत नहीं समझी। Brain को dopamine मिला। Confidence dangerous level पर जाता है।</div></div>
+    <div class="dal-arr">▼</div>
+    <div class="dal-step d2"><div class="dal-head"><div class="dal-num">2</div><div class="dal-name" style="color:var(--gold)">💪 Overconfidence Peak</div></div><div class="dal-desc">Position size बढ़ाते हैं, risk management ignore होती है। "मुझे market का पता है।" Dunning-Kruger effect का peak। दूसरों को advice देना शुरू।</div></div>
+    <div class="dal-arr">▼</div>
+    <div class="dal-step d3"><div class="dal-head"><div class="dal-num">3</div><div class="dal-name" style="color:var(--red)">💥 Big Loss — Reality Check</div></div><div class="dal-desc">एक बड़ा event — Budget, FED meeting, global crash। Capital का 30-50% एक झटके में गया। "यह नहीं होना चाहिए था।" Shock और denial।</div></div>
+    <div class="dal-arr">▼</div>
+    <div class="dal-step d4"><div class="dal-head"><div class="dal-num">4</div><div class="dal-name" style="color:#E84040">🔄 Recovery Trading (Revenge)</div></div><div class="dal-desc">Revenge trading शुरू। "बस इस week recover।" More trades, bigger sizes, more losses। दलदल में धँसना accelerate होता है। Desperation mode।</div></div>
+    <div class="dal-arr">▼</div>
+    <div class="dal-step d5"><div class="dal-head"><div class="dal-num">5</div><div class="dal-name" style="color:var(--purple)">💸 Loan / Borrowed Money</div></div><div class="dal-desc">Capital खत्म। Family, friends, credit card, personal loan से पैसे। "यह last chance है।" यह सबसे dangerous stage है — financial और emotional दोनों। घर में tension।</div></div>
+    <div class="dal-arr">▼</div>
+    <div class="dal-step d6"><div class="dal-head"><div class="dal-num">6</div><div class="dal-name" style="color:#FF6666">🧠 Mental Burnout</div></div><div class="dal-desc">Relationships में tension, health ignore, नींद नहीं, anxiety disorder। Trading और जीवन दोनों बर्बाद। यहाँ से निकलना ज़रूरी — market later, पहले खुद को बचाओ।</div></div>
+    <div style="margin-top:28px;width:100%;padding:18px;background:rgba(212,175,55,.07);border:1px solid var(--b);border-radius:8px;text-align:center">
+      <div style="color:var(--gold);font-weight:600;font-size:.95rem;margin-bottom:8px">🔑 दलदल से बाहर निकलने का रास्ता</div>
+      <div style="font-size:.83rem;color:var(--txt2)">रुको → Accept करो → Real money बंद करो → Paper trading → 90 days system follow → फिर small real capital</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SUCCESS STAGES ═══════════════ -->
+<div class="sec-alt">
+<div class="sec">
+<span id="stages" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">🏆 Trader Evolution</span>
+  <h2 class="stitle rv">Successful Trader के 5 Stages</h2>
+  <p class="sdesc rv">हर successful trader इन 5 stages से गुज़रा है। आप किस stage पर हो?</p>
+  <div class="stages-grid rv">
+    <div class="stage-card"><div class="stg-num">01</div><div class="stg-name">Learning</div><div class="stg-mind">Mindset: Curiosity + Humility। "Market मुझसे बड़ा है।"</div><div class="stg-habit">📚 Books + Courses + Paper Trade</div></div>
+    <div class="stage-card"><div class="stg-num">02</div><div class="stg-name">Losing</div><div class="stg-mind">Mindset: "यह tuition fee है।" Loss को teacher मानो।</div><div class="stg-habit">📓 Journal every trade</div></div>
+    <div class="stage-card"><div class="stg-num">03</div><div class="stg-name">Understanding Risk</div><div class="stg-mind">Mindset: "Capital protect = profit।" Defense first।</div><div class="stg-habit">📐 Fixed 1% risk rule</div></div>
+    <div class="stage-card"><div class="stg-num">04</div><div class="stg-name">Discipline Building</div><div class="stg-mind">Mindset: "Rules follow, चाहे market कुछ भी करे।"</div><div class="stg-habit">✅ Daily checklist</div></div>
+    <div class="stage-card"><div class="stg-num">05</div><div class="stg-name">Consistency & Mastery</div><div class="stg-mind">Mindset: "Process पर focus, profit automatic।"</div><div class="stg-habit">📈 Scale gradually</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ DISCIPLINE ═══════════════ -->
+<section>
+<span id="discipline" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">⚙ Core Framework</span>
+  <h2 class="stitle rv">Trader Discipline Framework</h2>
+  <p class="sdesc rv">यह checklist हर trading day follow करो। जिस दिन नहीं करोगे — वो दिन loss का होगा।</p>
+  <div class="disc-grid rv" id="checklistGrid">
+    <div class="disc-card">
+      <div class="disc-ctitle">📅 Pre-Market Routine</div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Global markets देखे — SGX Nifty, Dow Futures, Dollar Index</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">FII/DII data check किया (NSE website)</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">आज का trade plan written — entry, SL, target, size</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Mind clear है — कोई emotional disturbance नहीं</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Daily max loss limit set किया (2% of capital)</span></div>
+    </div>
+    <div class="disc-card">
+      <div class="disc-ctitle">⚡ During Trading</div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Max risk per trade: 1-2% of total capital</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Max 3 trades today — quality over quantity</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">SL पहले place किया, entry बाद में — no exceptions</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Daily loss limit hit = screen off, no more trading</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Impulsive/unplanned trade नहीं लिया</span></div>
+    </div>
+    <div class="disc-card">
+      <div class="disc-ctitle">📓 Post-Market Journal</div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">हर trade का screenshot + reason documented</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Emotion level noted (1-10 scale) — Fear/Greed</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Rules follow किए? Honest review किया?</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Tomorrow के setups pre-identify किए</span></div>
+    </div>
+    <div class="disc-card">
+      <div class="disc-ctitle">📊 Weekly Review (Sunday)</div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Win Rate calculate किया: Wins ÷ Total × 100</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Average R:R (Risk:Reward) check किया</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">Best/worst trades pattern find किया</span></div>
+      <div class="chk-item" onclick="chk(this)"><div class="chk-box"></div><span class="chk-text">No Trade Day — minimum 1 intentional rest day</span></div>
+    </div>
+  </div>
+
+  <!-- RISK CALCULATOR -->
+  <div style="margin-top:50px" class="rv">
+    <div class="calc-wrap">
+      <div class="calc-title">🔢 Risk Calculator</div>
+      <div class="calc-sub">Capital डालो → सही position size और risk amount देखो। यह हर trade से पहले check करो।</div>
+      <div class="calc-row">
+        <div class="calc-g"><label class="calc-lbl">TOTAL CAPITAL (₹)</label><input class="calc-inp" id="cCap" type="number" placeholder="100000"></div>
+        <div class="calc-g"><label class="calc-lbl">RISK % PER TRADE</label><input class="calc-inp" id="cRisk" type="number" placeholder="1" value="1"></div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-g"><label class="calc-lbl">ENTRY PRICE (₹)</label><input class="calc-inp" id="cEntry" type="number" placeholder="500"></div>
+        <div class="calc-g"><label class="calc-lbl">STOP LOSS (₹)</label><input class="calc-inp" id="cSL" type="number" placeholder="490"></div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-g"><label class="calc-lbl">TRADING TYPE</label>
+          <select class="calc-inp" id="cType">
+            <option value="intraday">Intraday</option>
+            <option value="swing">Swing</option>
+            <option value="delivery">Delivery</option>
+            <option value="fno">F&O</option>
+          </select>
+        </div>
+        <div class="calc-g"><label class="calc-lbl">TARGET PRICE (optional)</label><input class="calc-inp" id="cTarget" type="number" placeholder="520"></div>
+      </div>
+      <button class="calc-btn" onclick="doCalc()">⚡ Calculate करो</button>
+      <div class="calc-res" id="calcOut">
+        <div class="res-item"><div class="res-v" id="oRisk">—</div><div class="res-l">Max Risk Amount</div></div>
+        <div class="res-item"><div class="res-v" id="oQty">—</div><div class="res-l">Position Size (Qty)</div></div>
+        <div class="res-item"><div class="res-v" id="oRPS">—</div><div class="res-l">Risk/Share</div></div>
+        <div class="res-item"><div class="res-v" id="oT1">—</div><div class="res-l">Target 1:2 R:R</div></div>
+        <div class="res-item"><div class="res-v" id="oT2">—</div><div class="res-l">Target 1:3 R:R</div></div>
+        <div class="res-item"><div class="res-v" id="oDL">—</div><div class="res-l">Daily Loss Limit (3%)</div></div>
+        <div class="res-item"><div class="res-v" id="oRR">—</div><div class="res-l">Actual R:R</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ INSTITUTION ═══════════════ -->
+<div class="sec-alt">
+<div class="sec">
+<span id="institution" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">🏦 Institution Strategy</span>
+  <h2 class="stitle rv">Institution क्या करते हैं — और Retail क्यों मारा जाता है</h2>
+  <p class="sdesc rv">FII, HFT Firms, Prop Desks — इनकी exact strategy समझो। यह जानकारी तुम्हें बचाएगी।</p>
+  <div class="inst-grid rv">
+    <div class="inst-card">
+      <div class="inst-name">📐 FII/DII — Accumulation-Distribution Cycle</div>
+      <div class="inst-ph"><div class="inst-ph-title">Phase 1 — Accumulation (छुपकर buy)</div><p>Retail घबराहट में sell कर रहा है। Price sideways है, volume quietly बढ़ रहा है। Media: "Market weak है।" Institution: buying।</p></div>
+      <div class="inst-ph"><div class="inst-ph-title">Phase 2 — Markup (FOMO trigger)</div><p>Breakout। Media: "Market बुल रन में।" Retail FOMO में आता है। Institution को liquidity मिलती है — slowly exit शुरू।</p></div>
+      <div class="inst-ph"><div class="inst-ph-title">Phase 3 — Distribution (छुपकर sell)</div><p>High पर quietly sell। Retail "buy the dip" कर रहा है। Institution का 70-80% exit हो चुका है।</p></div>
+      <div class="inst-ph"><div class="inst-ph-title">Phase 4 — Markdown (गिरावट)</div><p>Price गिरती है। Retail stuck है। Stop losses hit — institution की further buying का opportunity।</p></div>
+      <div class="inst-ph"><div class="inst-ph-title">Retail के लिए Lesson</div><p>FII data देखो। जब FII sell कर रहे हों तो aggressively buy मत करो। Accumulation phase को volume से पहचानो।</p></div>
+    </div>
+    <div class="inst-card">
+      <div class="inst-name">⚡ HFT Traps — Retail को कैसे मारा जाता है</div>
+      <div class="inst-ph"><div class="inst-ph-title">Stop Hunt (Liquidity Grab)</div><p>Market intentionally obvious support/resistance के नीचे/ऊपर जाती है। Retail SLs hit होते हैं। Institution वहाँ से enter करता है। यह illegal नहीं है — यह market structure है।</p></div>
+      <div class="inst-ph"><div class="inst-ph-title">Retail SL कहाँ रखते हैं?</div><p>Round numbers (₹500, ₹1000), previous swing highs/lows, obvious support। HFT algos यह scan करते हैं।</p></div>
+      <div class="inst-ph"><div class="inst-ph-title">Retail Protection Strategy</div><p>SL obvious levels से 5-10 points दूर। Round numbers avoid। Liquidity zone के बाद entry, पहले नहीं। Stop Hunt के बाद bounce से enter।</p></div>
+      <div class="inst-vs">
+        <div class="iv-col iv-retail"><div class="iv-title">❌ Retail</div><ul><li>Obvious SL levels</li><li>Breakout entry</li><li>Market orders</li><li>News reaction</li><li>One timeframe</li></ul></div>
+        <div class="iv-col iv-inst"><div class="iv-title">✅ Institution</div><ul><li>Hidden/variable SL</li><li>Pre-breakout entry</li><li>Limit orders only</li><li>Pre-news position</li><li>Multi-timeframe</li></ul></div>
+      </div>
+    </div>
+    <div class="inst-card">
+      <div class="inst-name">🎯 Prop Desk — Exact Risk Framework</div>
+      <div class="inst-ph"><div class="inst-ph-title">Daily Loss Limit (Hard Rule)</div><p>Individual trader: max 2% of book per day। Monthly max drawdown: 8%। Hit हो तो trading automatically disabled। कोई exception नहीं — कोई override नहीं।</p></div>
+      <div class="inst-ph"><div class="inst-ph-title">Trade Review Process</div><p>हर trade का pre-trade और post-trade analysis। Risk manager की approval large positions के लिए। Real-time PnL monitoring। Compliance team oversight।</p></div>
+      <div class="inst-ph"><div class="inst-ph-title">Capital Allocation System</div><p>हर trader को fixed capital। Drawdown होने पर capital reduce होती है। Consistent performance पर gradually increase। Emotional decisions impossible — system decides।</p></div>
+      <div class="inst-ph"><div class="inst-ph-title">Smart Money Concept (SMC) — Retail Use</div><p>Order Blocks: Institution ने जहाँ heavily buy/sell किया वहाँ price वापस आती है। Fair Value Gaps (FVG): Price gaps fill करने आती है। BOS (Break of Structure): Trend change signal। इन्हें पहचानना सीखो।</p></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ LEGENDARY TRADERS ═══════════════ -->
+<section>
+<span id="traders" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">👑 Legends</span>
+  <h2 class="stitle rv">वो Traders जो Fail हुए — फिर Legend बने</h2>
+  <p class="sdesc rv">इनकी success नहीं, struggle story पढ़ो। इनका एक key rule याद करो।</p>
+  <div class="traders-grid rv">
+    <div class="trader-card">
+      <div class="trader-head"><div class="trader-av">🇮🇳</div><div><div class="trader-name">Rakesh Jhunjhunwala</div><div class="trader-ttl">India's Big Bull — ₹10,000+ Crore Portfolio</div></div></div>
+      <div class="trader-rlbl">Early Struggle</div><div class="trader-rval">1985 में ₹5,000 से शुरुआत। Father broker थे लेकिन capital नहीं दी। CA की पढ़ाई के साथ market सीखी। कोई mentor नहीं था।</div>
+      <div class="trader-rlbl">Major Loss</div><div class="trader-rval">1990s में SESA GOA में बड़ी position — heavily against गई। Short-term में massive paper loss। लेकिन conviction hold किया।</div>
+      <div class="trader-rlbl">Turning Point</div><div class="trader-rval">Tata Tea में ₹5,000 → ₹5,00,000 (100x) ने blueprint confirm किया। India's growth story पर unshakeable faith।</div>
+      <div class="trader-rule">"India की growth story पर bet करो। जब market में maximum pessimism हो — वहाँ maximum opportunity होती है। Good business में time your friend है।"</div>
+    </div>
+    <div class="trader-card">
+      <div class="trader-head"><div class="trader-av">🇺🇸</div><div><div class="trader-name">Mark Minervini</div><div class="trader-ttl">US Trading Champion 4x — SEPA Method Creator</div></div></div>
+      <div class="trader-rlbl">Early Struggle</div><div class="trader-rval">Dropout, गरीब background, कोई formal education नहीं। 6 साल तक लगातार lose किया। Buses में सोया, जीवन difficult था।</div>
+      <div class="trader-rlbl">Major Loss</div><div class="trader-rval">पहले 6 years में $46,000 lose किए — उस समय बहुत बड़ी रकम। बार-बार account blown। Dark phase।</div>
+      <div class="trader-rlbl">Turning Point</div><div class="trader-rval">Jesse Livermore + William O'Neil की books। SEPA (Specific Entry Point Analysis) develop किया। Risk management को non-negotiable बनाया।</div>
+      <div class="trader-rule">"Never average down। Losers पर add करना forbidden है। Winners पर add करो। Capital preservation सबसे पहला job है।"</div>
+    </div>
+    <div class="trader-card">
+      <div class="trader-head"><div class="trader-av">🏛</div><div><div class="trader-name">Paul Tudor Jones</div><div class="trader-ttl">Macro Legend — $7B Fund — 1987 Crash Prediction</div></div></div>
+      <div class="trader-rlbl">Early Struggle</div><div class="trader-rval">Cotton futures में शुरुआत। कई blown accounts। एक time पर trading permanently छोड़ने का सोचा। Rock bottom।</div>
+      <div class="trader-rlbl">Major Loss</div><div class="trader-rval">1979 में लगभग पूरा account एक trade में खो दिया। Life-changing wake-up call। यहाँ से transformation शुरू।</div>
+      <div class="trader-rlbl">Turning Point</div><div class="trader-rval">1987 Black Monday crash — सबको नुकसान, उन्होंने 200%+ return बनाया। Macro understanding + perfect risk management।</div>
+      <div class="trader-rule">"5:1 risk-reward ratio minimum। अगर trade ₹1 lose कर सकती है — ₹5 जीतने की potential होनी चाहिए। Losers average करना forbidden।"</div>
+    </div>
+    <div class="trader-card">
+      <div class="trader-head"><div class="trader-av">📜</div><div><div class="trader-name">Jesse Livermore</div><div class="trader-ttl">Greatest Speculator — 1929 Crash में $100M profit</div></div></div>
+      <div class="trader-rlbl">Early Struggle</div><div class="trader-rval">15 साल में bucket shops में start। Farm से Boston — जेब में $5। Complete self-taught। गरीबी से market legend तक।</div>
+      <div class="trader-rlbl">Major Loss</div><div class="trader-rval">4 बार पूरी तरह bankrupt। एक बार $100M lose किया। हर बार वापस आए — लेकिन psychology कभी पूरी तरह ठीक नहीं हुई।</div>
+      <div class="trader-rlbl">Turning Point + Dark Lesson</div><div class="trader-rval">1929 crash short करके $100M (आज $1.5B) बनाए। लेकिन अंत में psychology fail → सब खो दिया।</div>
+      <div class="trader-rule">"It never was my thinking that made the big money — it was my sitting. Sitting tight is the hardest thing।"<br><br><span style="color:var(--red);font-size:.8rem">⚠ Warning: Psychology ठीक नहीं की → everything lost। Skill alone काफी नहीं।</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ROADMAP ═══════════════ -->
+<div class="sec-alt">
+<div class="sec">
+<span id="roadmap" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">🗺 Mastery Roadmap</span>
+  <h2 class="stitle rv">Beginner से Professional — The Real Timeline</h2>
+  <p class="sdesc rv">यह shortcut नहीं है। लेकिन यह सबसे fast path है — अगर genuinely follow किया तो।</p>
+  <div class="roadmap rv">
+    <div class="rd-step"><div class="rd-box"><div class="rd-ico">📖</div><div class="rd-name">BEGINNER</div><div class="rd-dur">3-6 months</div></div></div>
+    <div class="rd-arr">→</div>
+    <div class="rd-step"><div class="rd-box"><div class="rd-ico">🎯</div><div class="rd-name">STRATEGY</div><div class="rd-dur">1-3 months</div></div></div>
+    <div class="rd-arr">→</div>
+    <div class="rd-step"><div class="rd-box"><div class="rd-ico">⏮</div><div class="rd-name">BACKTEST</div><div class="rd-dur">2-3 months</div></div></div>
+    <div class="rd-arr">→</div>
+    <div class="rd-step"><div class="rd-box"><div class="rd-ico">🖥</div><div class="rd-name">PAPER TRADE</div><div class="rd-dur">1-2 months</div></div></div>
+    <div class="rd-arr">→</div>
+    <div class="rd-step"><div class="rd-box"><div class="rd-ico">💰</div><div class="rd-name">SMALL CAP</div><div class="rd-dur">3-6 months</div></div></div>
+    <div class="rd-arr">→</div>
+    <div class="rd-step"><div class="rd-box"><div class="rd-ico">📈</div><div class="rd-name">SCALING</div><div class="rd-dur">6-12 months</div></div></div>
+    <div class="rd-arr">→</div>
+    <div class="rd-step"><div class="rd-box" style="border-color:var(--gold)"><div class="rd-ico">🏆</div><div class="rd-name" style="color:var(--gold)">PROFESSIONAL</div><div class="rd-dur">2-5 yrs total</div></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<section>
+<span id="quiz" style="display:block;position:relative;top:-64px;visibility:hidden"></span>
+  <span class="stag">🧠 Self Assessment</span>
+  <h2 class="stitle rv">क्या मैं एक Disciplined Trader हूँ?</h2>
+  <p class="sdesc rv">ईमानदारी से जवाब दो — यह quiz तुम्हें आईना दिखाएगा।</p>
+  <div class="quiz-wrap rv">
+    <div class="quiz-q"><div class="qtext">1. पिछले महीने कितनी बार Stop Loss hit होने के बाद भी position hold किया?</div><div class="qopts"><div class="qopt" onclick="qpick(this,0,3)">कभी नहीं — SL hard rule है</div><div class="qopt" onclick="qpick(this,0,2)">1-2 बार हुआ</div><div class="qopt" onclick="qpick(this,0,1)">5+ बार — "recover होगा" सोचा</div><div class="qopt" onclick="qpick(this,0,0)">SL generally नहीं लगाता</div></div></div>
+    <div class="quiz-q"><div class="qtext">2. Trade journal regularly maintain करते हो?</div><div class="qopts"><div class="qopt" onclick="qpick(this,1,3)">हाँ, हर trade का screenshot + notes</div><div class="qopt" onclick="qpick(this,1,2)">कभी-कभी, consistent नहीं</div><div class="qopt" onclick="qpick(this,1,1)">नहीं, शुरू करना है</div><div class="qopt" onclick="qpick(this,1,0)">नहीं, time नहीं</div></div></div>
+    <div class="quiz-q"><div class="qtext">3. Loss होने के बाद immediate action क्या लेते हो?</div><div class="qopts"><div class="qopt" onclick="qpick(this,2,3)">Break लेता हूँ, journal में note</div><div class="qopt" onclick="qpick(this,2,2)">थोड़ा रुकता हूँ फिर cautiously</div><div class="qopt" onclick="qpick(this,2,1)">Immediately recover करने की कोशिश</div><div class="qopt" onclick="qpick(this,2,0)">Double size लेकर cover करता हूँ</div></div></div>
+    <div class="quiz-q"><div class="qtext">4. Risk per trade कितना है?</div><div class="qopts"><div class="qopt" onclick="qpick(this,3,3)">Fixed 1-2% — हमेशा consistent</div><div class="qopt" onclick="qpick(this,3,2)">Usually 2-3%, कभी ज़्यादा</div><div class="qopt" onclick="qpick(this,3,1)">Trade-to-trade vary करता है</div><div class="qopt" onclick="qpick(this,3,0)">Risk calculate नहीं करता</div></div></div>
+    <div class="quiz-q" style="border-bottom:none;margin-bottom:0;padding-bottom:0"><div class="qtext">5. एक tested, documented trading strategy है?</div><div class="qopts"><div class="qopt" onclick="qpick(this,4,3)">हाँ, backtested + documented rules</div><div class="qopt" onclick="qpick(this,4,2)">कुछ rules हैं, fully documented नहीं</div><div class="qopt" onclick="qpick(this,4,1)">हर week नई strategy</div><div class="qopt" onclick="qpick(this,4,0)">Gut feeling + tips से trade</div></div></div>
+    <button class="quiz-sub" onclick="submitQ()">📊 Result देखो</button>
+    <div class="quiz-res" id="qRes"><div class="qr-score" id="qScore"></div><div class="qr-verdict" id="qVerdict"></div><div class="qr-detail" id="qDetail"></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════ FINAL ═══════════════ -->
+<div class="final-sec">
+  <div class="sec" style="text-align:center;max-width:800px">
+    <span class="stag" style="display:block;margin-bottom:12px">🎯 Final Message</span>
+    <h2 class="stitle rv" style="margin:0 auto 20px">Trading is Not Gambling.</h2>
+    <p style="font-size:1rem;color:var(--txt2);max-width:700px;margin:0 auto 40px;line-height:2" class="rv">
+      यह एक <strong style="color:var(--txt)">Skill + Psychology + Discipline</strong> का game है। जो trader इन तीनों को master कर लेता है — market उसका ATM बन जाती है।<br><br>
+      याद रखो: <strong style="color:var(--gold)">तुम्हारा सबसे बड़ा competitor market नहीं — तुम खुद हो।</strong><br><br>
+      Intraday में time चाहिए। F&O में knowledge। Swing में patience। Delivery में trust। जो तुम्हारे पास अभी है — वहाँ से शुरू करो।
+    </p>
+    <div class="final-quote rv">
+      "ट्रेडिंग का खेल chart से कम और मन से ज़्यादा खेला जाता है।<br>
+      जो आदमी अपने मन को जीत गया —<br>
+      उसके लिए market बस एक समीकरण है।<br>
+      जो मन से हार गया — वह indicators बदलता रहेगा,<br>
+      broker बदलता रहेगा — लेकिन result नहीं बदलेगा।"
+      <cite>— Trader Life Blueprint</cite>
+    </div>
+    <div class="rv" style="margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="#discipline" class="btn-gold" onclick="event.preventDefault();scrollToSection('#discipline')">✅ Checklist शुरू करो</a>
+      <a href="#chooseme" class="btn-ghost" onclick="event.preventDefault();scrollToSection('#chooseme')">🎯 मेरा Trading Type</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>⚜ Trader Life Blueprint v2 — Complete Master Plan &nbsp;|&nbsp; Educational Purpose Only &nbsp;|&nbsp; Not SEBI Registered Investment Advice</p>
+  <p style="margin-top:8px;opacity:.4">Trading involves substantial risk of loss. Past performance does not guarantee future results. Only invest what you can afford to lose.</p>
+</footer>
+
+<script>
+const NAV_H = 64; // fixed nav height + buffer
+
+// ── SMOOTH SCROLL WITH OFFSET ──
+function scrollToSection(id) {
+  // First make all .rv elements in that section instantly visible so height is correct
+  const target = document.querySelector(id);
+  if (!target) return;
+  target.querySelectorAll('.rv').forEach(el => el.classList.add('on'));
+  const top = target.getBoundingClientRect().top + window.scrollY - NAV_H;
+  window.scrollTo({ top, behavior: 'smooth' });
+  document.querySelector('.mob-nav') && document.querySelector('.mob-nav').classList.remove('open');
+}
+
+// Intercept ALL anchor clicks that point to hash sections
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]') || e.target.closest('button');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  if (href && href.startsWith('#')) {
+    e.preventDefault();
+    scrollToSection(href);
+  }
+});
+
+// ── PROGRESS BAR + ACTIVE NAV ──
+window.addEventListener('scroll',()=>{
+  const p=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  document.getElementById('topbar').style.width=p+'%';
+  document.querySelectorAll('.nav-pill[href^="#"]').forEach(a=>{
+    const id=a.getAttribute('href');
+    if(!id)return;
+    const el=document.querySelector(id);
+    if(!el)return;
+    const rect=el.getBoundingClientRect();
+    if(rect.top<=(NAV_H+10)&&rect.bottom>(NAV_H+10))a.classList.add('active');
+    else a.classList.remove('active');
+  });
+});
+
+// ── REVEAL ON SCROLL ──
+const rvEls=document.querySelectorAll('.rv');
+const ro=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*40);ro.unobserve(e.target);}});
+},{threshold:.05,rootMargin:'0px 0px -40px 0px'});
+rvEls.forEach(e=>ro.observe(e));
+
+// ── TABS ──
+function switchTab(t){
+  document.querySelectorAll('.type-tab').forEach(b=>b.classList.remove('act'));
+  document.querySelectorAll('.type-panel').forEach(p=>p.classList.remove('act'));
+  document.querySelector('[data-t="'+t+'"]').classList.add('act');
+  document.getElementById('panel-'+t).classList.add('act');
+}
+
+// ── CHECKLIST ──
+function chk(el){el.classList.toggle('ckd');}
+
+// ── RISK CALC ──
+function doCalc(){
+  const cap=parseFloat(document.getElementById('cCap').value);
+  const rp=parseFloat(document.getElementById('cRisk').value)||1;
+  const entry=parseFloat(document.getElementById('cEntry').value);
+  const sl=parseFloat(document.getElementById('cSL').value);
+  const target=parseFloat(document.getElementById('cTarget').value);
+  if(!cap||!entry||!sl){alert('Capital, Entry, और SL ज़रूर भरो।');return;}
+  const rAmt=(cap*rp/100);
+  const rps=Math.abs(entry-sl);
+  const qty=rps>0?Math.floor(rAmt/rps):0;
+  const isLong=entry>sl;
+  const t1=isLong?(entry+2*rps):(entry-2*rps);
+  const t2=isLong?(entry+3*rps):(entry-3*rps);
+  const dl=(cap*3/100);
+  const rr=target&&rps>0?((Math.abs(target-entry))/rps).toFixed(2):'N/A';
+  document.getElementById('oRisk').textContent='₹'+Math.round(rAmt).toLocaleString('hi');
+  document.getElementById('oQty').textContent=qty+' Qty';
+  document.getElementById('oRPS').textContent='₹'+rps.toFixed(2);
+  document.getElementById('oT1').textContent='₹'+t1.toFixed(2);
+  document.getElementById('oT2').textContent='₹'+t2.toFixed(2);
+  document.getElementById('oDL').textContent='₹'+Math.round(dl).toLocaleString('hi');
+  document.getElementById('oRR').textContent=rr==='N/A'?'—':rr+':1';
+  const out=document.getElementById('calcOut');
+  out.style.display='grid';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── QUIZ ──
+const qa=new Array(5).fill(null);
+function qpick(el,qi,pts){
+  el.closest('.quiz-q').querySelectorAll('.qopt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');qa[qi]=pts;
+}
+function submitQ(){
+  if(qa.includes(null)){alert('कृपया सभी 5 questions के जवाब दो।');return;}
+  const total=qa.reduce((a,b)=>a+b,0);
+  let v,d,c;
+  if(total>=13){v='🏆 Professional-Grade Discipline!';d='तुम्हारे पास strong foundation है। Capital slowly scale करो, consistency बनाए रखो। तुम उस 10% में हो।';c='#38C96A';}
+  else if(total>=10){v='📈 Good Foundation — थोड़ा और काम';d='सही रास्ते पर हो। Journal और risk management strengthen करो। 6 months में major improvement होगा।';c='#D4AF37';}
+  else if(total>=6){v='⚠ Average Trader — Danger Zone';d='Pattern किसी loss-making trader जैसे हैं। Paper trading पर वापस जाओ। Rules बनाओ, 60 days follow करो।';c='#E84040';}
+  else{v='🚨 High Risk — तुरंत बदलाव!';d='Serious warning। Real money trading रोको। पहले 90 days Discipline Framework follow करो। Capital = Financial Future।';c='#FF0000';}
+  const r=document.getElementById('qRes');
+  document.getElementById('qScore').textContent=total+'/15';
+  document.getElementById('qScore').style.color=c;
+  document.getElementById('qVerdict').textContent=v;
+  document.getElementById('qDetail').textContent=d;
+  r.style.display='block';r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── CHOOSER ──
+const ca=new Array(5).fill(null);
+function pickOpt(el,qi,val){
+  el.closest('.sel-options').querySelectorAll('.sel-opt').forEach(o=>o.classList.remove('picked'));
+  el.classList.add('picked');ca[qi]=val;
+}
+function runChooser(){
+  if(ca.includes(null)){alert('कृपया सभी 5 questions के जवाब दो।');return;}
+  const [time,capital,risk,goal,exp]=ca;
+  let icon,title,why,warn;
+  // Logic matrix
+  if(exp<2&&(time<2||risk<2)){icon='🏛';title='Delivery / Long-term Investing';why='तुम्हारी current situation को देखते हुए Delivery Investing सबसे suitable है। Limited time, lower capital, lower risk tolerance, और कम experience के साथ यह सबसे safe और profitable path है। SIP से शुरू करो, fundamentals सीखो।';warn='F&O या Intraday अभी completely avoid करो। पहले 2 साल delivery और basics पर focus।';}
+  else if(time<=1&&goal===1){icon='🌊';title='Swing Trading';why='Job के साथ trading करना चाहते हो तो Swing Trading perfect है। Evening analysis, morning orders — screen के सामने घंटों बैठना जरूरी नहीं। Best Risk:Reward ratio मिलता है।';warn='F&O अभी नहीं। पहले 1 साल swing में experience बनाओ।';}
+  else if(time===0&&risk>=2&&exp>=2){icon='⚡';title='Intraday Trading';why='Full time available है, risk tolerance high है, और experience है — Intraday try कर सकते हो। लेकिन 6 months paper trading mandatory है।';warn='बहुत competitive है। 90%+ intraday traders lose करते हैं। Daily 2% loss limit strictly follow करो।';}
+  else if(exp>=2&&risk>=2&&capital>=2){icon='🎯';title='F&O (Options Selling Strategies)';why='Experience + risk tolerance + adequate capital है तो Options Selling strategies try कर सकते हो। Iron Condor, Credit Spreads — risk-defined strategies से शुरू करो।';warn='F&O में 89.7% traders lose करते हैं। Greeks पूरी तरह समझे बिना F&O में पैसे मत डालो। पहले paper trade।';}
+  else{icon='🌊';title='Swing Trading — Best Starting Point';why='तुम्हारी overall profile को देखते हुए Swing Trading सबसे balanced choice है। Part-time friendly, better Risk:Reward, less algorithmic competition। यहाँ से experience बनाकर आगे बढ़ो।';warn='अभी F&O बिल्कुल avoid करो। 1-2 साल swing में master करो फिर decide करो।';}
+  document.getElementById('chooserIcon').textContent=icon;
+  document.getElementById('chooserTitle').textContent=title;
+  document.getElementById('chooserWhy').textContent=why;
+  document.getElementById('chooserWarn').textContent='⚠ '+warn;
+  const r=document.getElementById('chooserResult');
+  r.classList.add('show');r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── COUNTER ANIMATION ──
+function animCount(el,target,suffix,decimals=0){
+  let c=0,steps=60,inc=target/steps;
+  const t=setInterval(()=>{
+    c+=inc;if(c>=target){c=target;clearInterval(t);}
+    el.textContent=(decimals?c.toFixed(decimals):Math.floor(c))+(suffix||'%');
+  },16);
+}
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const io=new IntersectionObserver(en=>{
+    if(en[0].isIntersecting){
+      const v=parseFloat(el.getAttribute('data-count'));
+      const s=el.getAttribute('data-suffix')||'%';
+      if(s==='%')animCount(el,v,'%');
+      else if(s==='L+')animCount(el,v,'L+');
+      else if(s==='yr')animCount(el,v,'yr');
+      else animCount(el,v,s);
+      io.unobserve(el);
+    }
+  },{threshold:1});
+  io.observe(el);
+});
+</script>
+</body>
+</html>
